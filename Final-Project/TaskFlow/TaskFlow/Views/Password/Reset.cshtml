@@ -1,0 +1,43 @@
+@model ResetPasswordViewModel
+@{
+    ViewData["Title"] = L["Password.ResetTitle"];
+    Layout = "_AuthLayout";
+    ViewData["HideLanguageSwitch"] = true;
+}
+
+<p class="auth-subtitle">@L["Password.CodeSentTo"] <strong>@Model.Email</strong> @L["Password.ChooseNewPassword"]</p>
+
+@if (TempData["Info"] is string info)
+{
+    <div class="alert alert-info">@info</div>
+}
+
+<form asp-controller="Password" asp-action="Reset" method="post" novalidate>
+    <input type="hidden" asp-for="Email" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label">@L["Auth.Code"]</label>
+        <input asp-for="Code" class="form-control" placeholder="123456" inputmode="numeric" maxlength="6" autocomplete="one-time-code" autofocus />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewPassword" class="form-label">@L["Password.NewPassword"]</label>
+        <input asp-for="NewPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="NewPassword" class="text-danger"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="ConfirmPassword" class="form-label">@L["Auth.ConfirmPassword"]</label>
+        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">@L["Password.ChangePassword"]</button>
+</form>
+
+<p class="auth-footer-link">
+    <a asp-controller="Password" asp-action="Forgot">@L["Password.SendNewCode"]</a> |
+    <a asp-controller="Account" asp-action="Login">@L["Auth.BackToSignIn"]</a>
+</p>

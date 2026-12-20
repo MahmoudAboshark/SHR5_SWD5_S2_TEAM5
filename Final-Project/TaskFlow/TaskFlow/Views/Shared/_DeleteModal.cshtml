@@ -1,0 +1,27 @@
+@model DeleteModalViewModel
+
+<!-- Delete confirmation modal. The trigger button supplies data-id and data-name (see site.js). -->
+<div class="modal fade delete-modal" id="@Model.ModalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"></i>@L["Common.ConfirmDelete"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common.Close"]"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-1">@Model.Question</p>
+                <strong class="delete-name"></strong>
+                <p class="text-secondary small mt-2 mb-0">@Model.Warning</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@L["Common.Cancel"]</button>
+                <form asp-controller="@Model.Controller" asp-action="@Model.Action" method="post">
+                    <input type="hidden" name="id" value="" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> @Model.ButtonText
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

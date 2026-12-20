@@ -1,0 +1,110 @@
+@model List<ProjectCardViewModel>
+@{
+    ViewData["Title"] = L["Projects.Title"];
+    var isLeader = true; // personal space: you manage what you can see
+
+    var deleteModal = new DeleteModalViewModel
+    {
+        ModalId = "deleteProjectModal",
+        Controller = "Projects",
+        Question = L["Projects.DeleteQuestion"],
+        Warning = L["Projects.DeleteWarning"],
+        ButtonText = L["Projects.DeleteButton"]
+    };
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Projects.Heading"]</h2>
+        <p class="text-secondary">@L["Projects.Subtitle"]</p>
+    </div>
+    @if (isLeader)
+    {
+        <a asp-controller="Projects" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> @L["Projects.New"]
+        </a>
+    }
+</div>
+
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>@L["Projects.TotalProjects"]</span>
+            <h3>@Model.Count</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>@L["Projects.Active"]</span>
+            <h3>@Model.Count(p => p.Status == "Active")</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <span>@L["Projects.Completed"]</span>
+            <h3>@Model.Count(p => p.Status == "Completed")</h3>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="content-card text-center text-secondary">
+        <i class="bi bi-kanban fs-1 d-block mb-3"></i>
+        @L["Projects.Empty"]
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var project in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="project-card h-100">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="status-badge @UiHelpers.ProjectStatusBadge(project.Status)">@UiText.ProjectStatusLabel(L, project.Status)</span>
+                        <span class="text-secondary">#PR-@project.Id.ToString("000")</span>
+                    </div>
+
+                    <h5>@project.Title</h5>
+                    <p class="text-secondary">@project.Description</p>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <small class="text-secondary">@L["Projects.Progress"] (@project.CompletedTasks / @project.TotalTasks @L["Projects.TasksWord"])</small>
+                        <small>@(project.Percent)%</small>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width:@(project.Percent)%"></div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id"
+                           class="btn btn-outline-primary btn-sm">@L["Projects.ViewDetails"]</a>
+                        @if (isLeader)
+                        {
+                            <a asp-controller="Projects" asp-action="Edit" asp-route-id="@project.Id"
+                               class="btn btn-outline-secondary btn-sm">@L["Common.Edit"]</a>
+                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                    data-id="@project.Id"
+                                    data-name="@project.Title"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteProjectModal"
+                                    aria-label="@L["Projects.DeleteLabel"]">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        }
+                        <span class="ms-auto align-self-center text-secondary small">
+                            <i class="bi bi-calendar3"></i> @project.EndDate.ToString("dd MMM yyyy")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (isLeader)
+{
+    <partial name="_DeleteModal" model="deleteModal" />
+}

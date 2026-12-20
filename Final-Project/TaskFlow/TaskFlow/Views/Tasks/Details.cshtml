@@ -1,0 +1,194 @@
+@model TaskDetailsViewModel
+@{
+    ViewData["Title"] = L["TaskDetails.Title"];
+    var task = Model.Task;
+}
+
+<div class="page-heading">
+    <div>
+        <a asp-controller="Tasks" asp-action="Index" class="text-secondary">
+            <i class="bi bi-arrow-left"></i> @L["TaskDetails.Back"]
+        </a>
+        <h2 class="mt-3">@task.Title</h2>
+        <p class="text-secondary">@task.Project.Title</p>
+    </div>
+
+    @if (Model.IsLeader)
+    {
+        <a asp-controller="Tasks" asp-action="Edit" asp-route-id="@task.Id" class="btn btn-primary">
+            <i class="bi bi-pencil"></i> @L["Common.Edit"]
+        </a>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="content-card mb-3">
+            <h5>@L["TaskDetails.Info"]</h5>
+
+            <p class="text-secondary mt-3">
+                @(string.IsNullOrWhiteSpace(task.Description) ? L["Projects.NoDescription"].Value : task.Description)
+            </p>
+
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <small class="text-secondary">@L["Tasks.ColStatus"]</small>
+                    <p><span class="status-badge @UiHelpers.StatusBadge(task.Status)">@UiText.StatusLabel(L, task.Status)</span></p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <small class="text-secondary">@L["Tasks.ColPriority"]</small>
+                    <p><span class="priority-badge @UiHelpers.PriorityBadge(task.Priority)">@UiText.PriorityLabel(L, task.Priority)</span></p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <small class="text-secondary">@L["Tasks.ColDue"]</small>
+                    <p class="@(UiHelpers.IsOverdue(task) ? "overdue-text" : "")">@task.DueDate.ToString("dd MMMM yyyy")</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <small class="text-secondary">@L["Tasks.ColAssignee"]</small>
+                    <p>
+                        @if (task.AssignedToUser != null)
+                        {
+                            <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = task.AssignedToUser.AvatarPath, FullName = task.AssignedToUser.FullName })" />
+                            <span>@task.AssignedToUser.FullName</span>
+                        }
+                        else
+                        {
+                            <span class="text-secondary">@L["Tasks.Unassigned"]</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h5 class="mb-3">@L["TaskDetails.Attachments"]</h5>
+
+            @if (!Model.Attachments.Any())
+            {
+                <p class="text-secondary mb-0">@L["TaskDetails.NoAttachments"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table custom-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@L["TaskDetails.Attachments"]</th>
+                                <th>@L["Attendance.ColTime"]</th>
+                                <th>@L["Tasks.ColAction"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var file in Model.Attachments)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="bi bi-paperclip"></i>
+                                        <a asp-controller="Attachments" asp-action="Download" asp-route-id="@file.Id">@file.OriginalFileName</a>
+                                        <div class="text-secondary small">
+                                            @((file.SizeBytes / 1024.0).ToString("0")) KB &middot;
+                                            @L["TaskDetails.UploadedBy"] @file.UploadedByUser.FullName
+                                        </div>
+                                    </td>
+                                    <td class="text-nowrap">@file.UploadedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                                    <td>
+                                        <div class="d-flex gap-1">
+                                            <a asp-controller="Attachments" asp-action="Download" asp-route-id="@file.Id"
+                                               class="btn btn-sm btn-outline-primary">@L["TaskDetails.Download"]</a>
+                                            @if (Model.CanDelete(file))
+                                            {
+                                                <form asp-controller="Attachments" asp-action="Delete" method="post"
+                                                      onsubmit="return confirm('@L["TaskDetails.DeleteFileQuestion"]');">
+                                                    <input type="hidden" name="id" value="@file.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">@L["TaskDetails.DeleteFile"]</button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            @if (Model.CanUpload)
+            {
+                <hr />
+                <form asp-controller="Attachments" asp-action="Upload" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="taskId" value="@task.Id" />
+                    <div class="row g-2 align-items-end">
+                        <div class="col-sm-8">
+                            <label class="form-label" for="attachmentFile">@L["TaskDetails.Upload"]</label>
+                            <input class="form-control" type="file" id="attachmentFile" name="file"
+                                   accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
+                            <div class="form-text">@L["TaskDetails.UploadHint"]</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-upload"></i> @L["TaskDetails.Upload"]
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+
+    <div class="col-12 order-last">
+        <div class="content-card">
+            <h5 class="mb-3">@L["TaskDetails.Comments"] (@Model.Comments.Count)</h5>
+
+            @if (!Model.Comments.Any())
+            {
+                <p class="text-secondary">@L["TaskDetails.NoComments"]</p>
+            }
+            else
+            {
+                <ul class="list-unstyled mb-3 task-comments">
+                    @foreach (var comment in Model.Comments)
+                    {
+                        <li class="d-flex gap-2 mb-3">
+                            <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = comment.User.AvatarPath, FullName = comment.User.FullName })" />
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center gap-2">
+                                    <strong>@comment.User.FullName</strong>
+                                    <small class="text-secondary">@comment.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</small>
+                                    @if (Model.CanDeleteComment(comment))
+                                    {
+                                        <form asp-controller="Comments" asp-action="Delete" method="post" class="ms-auto"
+                                              onsubmit="return confirm('@L["TaskDetails.DeleteCommentQuestion"]');">
+                                            <input type="hidden" name="id" value="@comment.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["TaskDetails.DeleteComment"]</button>
+                                        </form>
+                                    }
+                                </div>
+                                <div class="comment-body">@comment.Body</div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+
+            <form asp-controller="Comments" asp-action="Add" method="post">
+                <input type="hidden" name="taskId" value="@task.Id" />
+                <textarea class="form-control mb-2" name="body" rows="3" maxlength="1000" required
+                          placeholder="@L["TaskDetails.CommentPlaceholder"]"></textarea>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-chat-dots"></i> @L["TaskDetails.AddComment"]</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card">
+            <h5>@L["TaskDetails.Progress"]</h5>
+            <p class="text-secondary mt-3 mb-0">
+                @L["Board.Subtitle"]
+            </p>
+            <a asp-controller="Tasks" asp-action="Board" asp-route-projectId="@task.ProjectId"
+               class="btn btn-outline-primary w-100 mt-3">
+                <i class="bi bi-kanban"></i> @L["Projects.OpenBoard"]
+            </a>
+        </div>
+    </div>
+</div>

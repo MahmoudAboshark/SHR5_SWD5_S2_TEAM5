@@ -1,0 +1,127 @@
+@model TeamworkDetailsViewModel
+@{
+    ViewData["Title"] = Model.Teamwork.Name;
+}
+
+<div class="page-heading">
+    <div>
+        <a asp-action="Index" class="text-secondary">
+            <i class="bi bi-arrow-left"></i> @L["Teamwork.Heading"]
+        </a>
+        <h2 class="mt-3">@Model.Teamwork.Name</h2>
+        <p class="text-secondary">
+            @if (Model.IsLeader)
+            {
+                <span class="badge bg-primary">@L["Teamwork.RoleLeader"]</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">@L["Teamwork.RoleMember"]</span>
+            }
+        </p>
+    </div>
+
+    @if (Model.IsLeader)
+    {
+        <a asp-controller="Attendance" asp-action="Create" asp-route-teamworkId="@Model.Teamwork.Id" class="btn btn-primary">
+            <i class="bi bi-qr-code"></i> @L["Teamwork.NewSession"]
+        </a>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="content-card mb-3">
+            <h5 class="mb-3">@L["Teamwork.Members"] (@Model.Members.Count)</h5>
+
+            <ul class="list-unstyled mb-0">
+                @foreach (var member in Model.Members)
+                {
+                    <li class="d-flex align-items-center gap-2 mb-2">
+                        <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = member.User.AvatarPath, FullName = member.User.FullName })" />
+                        <span>@member.User.FullName</span>
+                        @if (member.Role == UserRoles.Leader)
+                        {
+                            <span class="badge bg-primary">@L["Teamwork.RoleLeader"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@L["Teamwork.RoleMember"]</span>
+                        }
+                        <small class="text-secondary ms-auto">@member.User.Email</small>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        @if (Model.IsLeader)
+        {
+            <div class="content-card">
+                <h5 class="mb-3">@L["Teamwork.InviteHeading"]</h5>
+                <form asp-action="Invite" method="post" class="d-flex gap-2" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Teamwork.Id" />
+                    <input type="email" name="email" class="form-control" placeholder="member@gmail.com"
+                           aria-label="@L["Teamwork.InviteEmail"]" required />
+                    <button type="submit" class="btn btn-outline-primary text-nowrap">
+                        <i class="bi bi-envelope-plus"></i> @L["Teamwork.InviteSend"]
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-6">
+        <div class="content-card">
+            <h5 class="mb-3">@L["Teamwork.Sessions"]</h5>
+
+            @if (!Model.Sessions.Any())
+            {
+                <p class="text-secondary mb-0">@L["Teamwork.NoSessions"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table custom-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@L["Teamwork.ColTitle"]</th>
+                                <th>@L["Teamwork.ColStarts"]</th>
+                                <th>@L["Teamwork.ColAttendance"]</th>
+                                @if (Model.IsLeader)
+                                {
+                                    <th>@L["Tasks.ColAction"]</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Sessions)
+                            {
+                                var session = item.Session;
+                                var statusKey = session.IsClosed ? "Attendance.StatusClosed"
+                                              : session.IsExpired ? "Attendance.StatusExpired"
+                                              : "Attendance.StatusOpen";
+                                var statusClass = session.IsClosed || session.IsExpired ? "status-inactive" : "status-done";
+                                <tr>
+                                    <td>
+                                        <strong>@session.Title</strong>
+                                        <span class="status-badge @statusClass ms-1">@L[statusKey]</span>
+                                    </td>
+                                    <td>@session.StartsAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                                    <td>@item.AttendeeCount / @item.TeamSize</td>
+                                    @if (Model.IsLeader)
+                                    {
+                                        <td>
+                                            <a asp-controller="Attendance" asp-action="Session" asp-route-id="@session.Id"
+                                               class="btn btn-sm btn-outline-primary">@L["Attendance.Open"]</a>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

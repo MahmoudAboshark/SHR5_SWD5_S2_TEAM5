@@ -1,0 +1,102 @@
+@model BoardViewModel
+@{
+    ViewData["Title"] = L["Board.Title"];
+    // Edit and Delete are shown per task: only for tasks of a project I created
+    var me = User.GetUserId();
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Board.Heading"]</h2>
+        <p class="text-secondary">@L["Board.Subtitle"]</p>
+    </div>
+
+    @if (me.HasValue)
+    {
+        <a asp-controller="Tasks" asp-action="Create" asp-route-projectId="@Model.ProjectId" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> @L["Board.AddTask"]
+        </a>
+    }
+</div>
+
+@* The anti-forgery token is read by board.js and sent with the drag-and-drop request *@
+@Html.AntiForgeryToken()
+
+<form method="get" asp-controller="Tasks" asp-action="Board" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <label for="boardProject" class="text-secondary small me-1">@L["Form.Project"]</label>
+    <select id="boardProject" name="projectId" class="form-select w-auto" onchange="this.form.submit()">
+        <option value="">@L["Board.AllProjects"]</option>
+        @foreach (var project in Model.Projects)
+        {
+            <option value="@project.Value" selected="@(project.Value == Model.ProjectId?.ToString())">@project.Text</option>
+        }
+    </select>
+    <noscript><button type="submit" class="btn btn-outline-primary btn-sm">@L["Board.Apply"]</button></noscript>
+</form>
+
+<div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <button type="button" class="btn btn-primary btn-sm kanban-filter active" data-filter="all">@L["Board.FilterAll"]</button>
+        <button type="button" class="btn btn-outline-primary btn-sm kanban-filter" data-filter="mine">@L["Board.FilterMine"]</button>
+        <button type="button" class="btn btn-outline-primary btn-sm kanban-filter" data-filter="high">@L["Board.FilterHigh"]</button>
+    </div>
+
+    <div class="kanban-board" id="kanbanBoard"
+         data-update-url="@Url.Action("UpdateStatus", "Tasks")"
+         data-current-user="@Model.CurrentUserId">
+        @foreach (var column in Model.Columns)
+        {
+            <div class="kanban-column" data-status="@column.Status" data-label="@UiText.StatusLabel(L, column.Status)">
+                <div class="kanban-column-header">
+                    <h5><span class="status-dot @UiHelpers.StatusDot(column.Status)"></span> @UiText.StatusLabel(L, column.Status)</h5>
+                    <span class="task-count">@column.Tasks.Count</span>
+                </div>
+                <div class="kanban-cards">
+                    @foreach (var task in column.Tasks)
+                    {
+                        <div class="kanban-task" draggable="true"
+                             data-task-id="@task.Id"
+                             data-status="@task.Status"
+                             data-priority="@task.Priority"
+                             data-assignee="@task.AssignedToUserId">
+                            <span class="priority-badge @UiHelpers.PriorityBadge(task.Priority)">@UiText.PriorityLabel(L, task.Priority)</span>
+                            <h6><a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id">@task.Title</a></h6>
+                            <p class="mb-1 text-secondary small">@task.Project.Title</p>
+                            @if (!string.IsNullOrWhiteSpace(task.Description))
+                            {
+                                <p>@task.Description</p>
+                            }
+                            <div class="task-footer">
+                                <span class="@(UiHelpers.IsOverdue(task) ? "overdue-text" : "")">
+                                    <i class="bi bi-calendar"></i> @task.DueDate.ToString("MMM dd")
+                                </span>
+                                @if (task.AssignedToUser != null)
+                                {
+                                    <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = task.AssignedToUser.AvatarPath, FullName = task.AssignedToUser.FullName })" />
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">@L["Tasks.Unassigned"]</span>
+                                }
+                            </div>
+                            @if (task.Project.CreatedByUserId == me)
+                            {
+                                <a asp-controller="Tasks" asp-action="Edit" asp-route-id="@task.Id"
+                                   class="btn btn-sm btn-outline-secondary w-100 mt-3">@L["Board.EditTask"]</a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id"
+                                   class="btn btn-sm btn-outline-secondary w-100 mt-3">@L["Tasks.Details"]</a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/board.js" asp-append-version="true"></script>
+}

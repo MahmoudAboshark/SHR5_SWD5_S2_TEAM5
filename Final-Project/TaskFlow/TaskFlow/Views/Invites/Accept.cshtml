@@ -1,0 +1,46 @@
+@model InviteAcceptViewModel
+@{
+    ViewData["Title"] = L["Invite.JoinTeamTitle"];
+    Layout = "_AuthLayout";
+}
+
+@if (string.IsNullOrEmpty(Model.Token))
+{
+    <div class="alert alert-danger">@L["Invite.Invalid"]</div>
+    <p class="auth-footer-link"><a asp-controller="Account" asp-action="Login">@L["Auth.BackToSignIn"]</a></p>
+}
+else if (Model.ExistingAccount)
+{
+    <p class="auth-subtitle">@L["Invite.JoinExistingBody", Model.TeamName] (<strong>@Model.Email</strong>)</p>
+    <form asp-controller="Invites" asp-action="JoinExisting" method="post">
+        <input type="hidden" name="token" value="@Model.Token" />
+        <button type="submit" class="btn btn-primary w-100">@L["Invite.Join"]</button>
+    </form>
+}
+else
+{
+    <p class="auth-subtitle">@L["Invite.InvitedAs"] <strong>@Model.Email</strong>. @L["Invite.ChooseNameAndPassword"]</p>
+
+    <form asp-controller="Invites" asp-action="Accept" method="post" novalidate>
+        <input type="hidden" asp-for="Token" />
+        <input type="hidden" asp-for="Email" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">@L["Invite.FullName"]</label>
+            <input asp-for="FullName" class="form-control" autofocus />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">@L["Auth.PasswordLabel"]</label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="ConfirmPassword" class="form-label">@L["Auth.ConfirmPassword"]</label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">@L["Invite.Join"]</button>
+    </form>
+}

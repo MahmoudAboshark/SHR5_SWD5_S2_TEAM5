@@ -1,0 +1,57 @@
+@model CheckInViewModel
+@using TaskFlow.Services
+@{
+    ViewData["Title"] = L["Attendance.CheckInTitle"];
+
+    var messageKey = Model.Status switch
+    {
+        CheckInStatus.Recorded => "Attendance.Recorded",
+        CheckInStatus.AlreadyRecorded => "Attendance.AlreadyRecorded",
+        CheckInStatus.Expired => "Attendance.SessionExpired",
+        CheckInStatus.Closed => "Attendance.SessionClosed",
+        CheckInStatus.NotInTeam => "Attendance.NotInTeam",
+        CheckInStatus.NotStarted => "Attendance.SessionNotStarted",
+        _ => "Attendance.UnknownToken"
+    };
+
+    var isSuccess = Model.Status == CheckInStatus.Recorded || Model.Status == CheckInStatus.AlreadyRecorded;
+}
+@{
+    Layout = User.Identity?.IsAuthenticated == true ? "_Layout" : "_AuthLayout";
+}
+
+<div class="content-card text-center" style="max-width:560px;margin:0 auto;">
+    <i class="bi @(isSuccess ? "bi-check-circle-fill text-success" : "bi-exclamation-circle-fill text-danger") fs-1"></i>
+
+    <h4 class="mt-3">@L[messageKey]</h4>
+
+    @if (!string.IsNullOrWhiteSpace(Model.SessionTitle))
+    {
+        <p class="text-secondary mb-1">@Model.SessionTitle</p>
+    }
+
+    @if (Model.RecordedAt.HasValue)
+    {
+        <p class="text-secondary small">@L["Attendance.RecordedAtLabel"] @Model.RecordedAt.Value.ToString("dd MMM yyyy hh:mm tt")</p>
+    }
+
+    <a asp-controller="Attendance" asp-action="History" class="btn btn-outline-primary mt-3">
+        <i class="bi bi-calendar-check"></i> @L["Attendance.BackToHistory"]
+    </a>
+</div>
+
+@if (Model.Tasks.Any())
+{
+    <div class="content-card mt-3 text-start" style="max-width:560px;margin:0 auto;">
+        <h5 class="mb-3">@L["Attendance.TodayTasks"]</h5>
+        <ul class="list-unstyled mb-0">
+            @foreach (var task in Model.Tasks)
+            {
+                <li class="d-flex justify-content-between align-items-center mb-2">
+                    <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id">@task.Title</a>
+                    <small class="text-secondary">@task.Project.Title &middot; @task.DueDate.ToString("dd MMM")</small>
+                </li>
+            }
+        </ul>
+    </div>
+}

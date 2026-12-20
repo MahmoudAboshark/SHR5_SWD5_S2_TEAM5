@@ -1,0 +1,58 @@
+@model AttendanceTodayViewModel
+@{
+    ViewData["Title"] = L["Attendance.TodayHeading"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Attendance.TodayHeading"]</h2>
+        <p class="text-secondary">@L["Attendance.TodaySubtitle"]</p>
+    </div>
+    <a asp-action="History" class="btn btn-outline-primary"><i class="bi bi-clock-history"></i> @L["Attendance.HistoryHeading"]</a>
+</div>
+
+<div class="content-card mb-3">
+    @if (!Model.Sessions.Any())
+    {
+        <p class="text-secondary mb-0">@L["Attendance.NoOpenSessions"]</p>
+    }
+    else
+    {
+        <ul class="list-unstyled mb-0">
+            @foreach (var item in Model.Sessions)
+            {
+                <li class="d-flex justify-content-between align-items-center mb-2">
+                    <span><strong>@item.Session.Title</strong> <small class="text-secondary">@item.TeamName &middot; @L["Attendance.Until"] @item.Session.ExpiresAt.ToString("hh:mm tt")</small></span>
+                    @if (item.RecordedAt.HasValue)
+                    {
+                        <span class="status-badge status-done">@L["Attendance.Recorded"]</span>
+                    }
+                    else
+                    {
+                        <span class="status-badge status-inactive">@L["Attendance.ScanToRegister"]</span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+<div class="content-card">
+    <h5 class="mb-3">@L["Attendance.TodayTasks"]</h5>
+    @if (!Model.Tasks.Any())
+    {
+        <p class="text-secondary mb-0">@L["Attendance.NoTodayTasks"]</p>
+    }
+    else
+    {
+        <ul class="list-unstyled mb-0">
+            @foreach (var task in Model.Tasks)
+            {
+                <li class="d-flex justify-content-between align-items-center mb-2">
+                    <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id">@task.Title</a>
+                    <small class="text-secondary">@task.Project.Title &middot; @task.DueDate.ToString("dd MMM")</small>
+                </li>
+            }
+        </ul>
+    }
+</div>

@@ -1,0 +1,58 @@
+@{
+    var culture = CultureInfo.CurrentUICulture;
+    var isRtl = culture.TwoLetterISOLanguageName == "ar";
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<!DOCTYPE html>
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TaskFlow - project and task management for teams." />
+    <meta name="theme-color" content="#0a0f1c" />
+
+    <title>@ViewData["Title"] - TaskFlow</title>
+
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>TaskFlow</span>
+        </div>
+
+        @RenderBody()
+
+        @if (ViewData["HideLanguageSwitch"] is not true)
+        {
+            <div class="auth-language">
+                <partial name="_LanguageSwitch" model="currentUrl" />
+            </div>
+        }
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<partial name="_ValidationScriptsPartial" />
+<script src="~/js/email-domain-validation.js" asp-append-version="true"></script>
+<script src="~/js/password-toggle.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

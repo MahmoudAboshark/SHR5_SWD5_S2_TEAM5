@@ -1,0 +1,13 @@
+@model int
+@{
+    var forbidden = Model == 403;
+    ViewData["Title"] = forbidden ? L["Error.AccessDenied"] : L["Error.NotFoundTitle"];
+    Layout = User.Identity?.IsAuthenticated == true ? "_Layout" : "_AuthLayout";
+}
+
+<div class="text-center">
+    <i class="bi @(forbidden ? "bi-shield-lock" : "bi-search") text-secondary" style="font-size: 48px;"></i>
+    <h2 class="mt-2" style="font-size: 28px;">@(forbidden ? L["Error.AccessDenied"] : L["Error.NotFoundTitle"])</h2>
+    <p class="text-secondary">@(forbidden ? L["Error.AccessDeniedBody"] : L["Error.NotFoundBody"])</p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-2">@L["Error.BackToDashboard"]</a>
+</div>

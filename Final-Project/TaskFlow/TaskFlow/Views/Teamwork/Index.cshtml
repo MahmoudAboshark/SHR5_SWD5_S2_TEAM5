@@ -1,0 +1,57 @@
+@model TeamworkIndexViewModel
+@{
+    ViewData["Title"] = L["Teamwork.Title"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Teamwork.Heading"]</h2>
+        <p class="text-secondary">@L["Teamwork.Subtitle"]</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> @L["Teamwork.New"]
+    </a>
+</div>
+
+<div class="content-card">
+    @if (!Model.Memberships.Any())
+    {
+        <p class="text-secondary text-center mb-0">@L["Teamwork.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table custom-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Teamwork.ColName"]</th>
+                        <th>@L["Teamwork.ColRole"]</th>
+                        <th>@L["Tasks.ColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Memberships)
+                    {
+                        <tr>
+                            <td><strong>@item.Teamwork.Name</strong></td>
+                            <td>
+                                @if (item.Role == UserRoles.Leader)
+                                {
+                                    <span class="badge bg-primary">@L["Teamwork.RoleLeader"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@L["Teamwork.RoleMember"]</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Teamwork.Id" class="btn btn-sm btn-outline-primary">@L["Common.View"]</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,391 @@
+@using System.Security.Claims
+@inject TaskFlow.Services.INotificationService NotifSvc
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+
+    var userName = User.Identity?.Name ?? "User";
+    var userEmail = User.GetEmail();
+
+    // Arabic is the default; the AR/EN switch stores the choice in a cookie
+    var culture = CultureInfo.CurrentUICulture;
+    var isRtl = culture.TwoLetterISOLanguageName == "ar";
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+
+    string NavClass(bool isActive) => isActive ? "nav-item active" : "nav-item";
+
+    // Topbar bell data (only for signed-in users)
+    var notifUserId = User.GetUserId();
+    var unreadCount = notifUserId.HasValue ? await NotifSvc.GetUnreadCountAsync(notifUserId.Value) : 0;
+    var latestNotifs = notifUserId.HasValue
+        ? await NotifSvc.GetLatestForUserAsync(notifUserId.Value)
+        : new List<TaskFlow.Models.Notification>();
+}
+<!DOCTYPE html>
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TaskFlow - project and task management for teams." />
+    <meta name="theme-color" content="#0a0f1c" />
+
+    <title>@ViewData["Title"] - TaskFlow</title>
+
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>TaskFlow</span>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-title">@L["Nav.Workspace"]</p>
+
+                <a asp-controller="Home" asp-action="Index" class="@(NavClass(controller == "Home"))">
+                    <i class="bi bi-house"></i>
+                    <span>@L["Nav.Dashboard"]</span>
+                </a>
+
+                <a asp-controller="Projects" asp-action="Index" class="@(NavClass(controller == "Projects"))">
+                    <i class="bi bi-kanban"></i>
+                    <span>@L["Nav.Projects"]</span>
+                </a>
+
+                <a asp-controller="Tasks" asp-action="Index" class="@(NavClass(controller == "Tasks" && action != "Board"))">
+                    <i class="bi bi-list-check"></i>
+                    <span>@L["Nav.Tasks"]</span>
+                </a>
+
+                <a asp-controller="Tasks" asp-action="Board" class="@(NavClass(controller == "Tasks" && action == "Board"))">
+                    <i class="bi bi-columns-gap"></i>
+                    <span>@L["Nav.Board"]</span>
+                </a>
+
+                <a asp-controller="Teamwork" asp-action="Index" class="@(NavClass(controller == "Teamwork"))">
+                    <i class="bi bi-people"></i>
+                    <span>@L["Nav.Teamwork"]</span>
+                </a>
+
+                <a asp-controller="Attendance" asp-action="Today" class="@(NavClass(controller == "Attendance" && (action == "History" || action == "Today")))">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>@L["Nav.MyAttendance"]</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                @{
+                    var avatarPath = User.FindFirst("avatar")?.Value;
+                }
+                <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = avatarPath, FullName = userName, CssClass = "user-avatar" })" />
+                <div>
+                    <strong>@userName</strong>
+                    <small>@userEmail</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="d-flex align-items-center gap-3">
+
+                <button class="btn btn-outline-primary d-md-none"
+                        id="sidebarToggle"
+                        type="button"
+                        aria-label="@L["Common.ToggleSidebar"]"
+                        aria-expanded="false">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                        <h5>@ViewData["Title"]</h5>
+                        <small>@L["App.Tagline"]</small>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <!-- Language switch (AR / EN) -->
+                    <partial name="_LanguageSwitch" model="currentUrl" />
+
+                    <!-- Theme toggle -->
+                    <button class="icon-button"
+                            id="themeToggle"
+                            type="button"
+                            aria-label="@L["Common.ToggleTheme"]"
+                            title="@L["Common.ToggleTheme"]">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="dropdown action-dropdown">
+                        <button class="icon-button position-relative"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@L["Notif.Bell"]">
+                            <i class="bi bi-bell"></i>
+                            @if (unreadCount > 0)
+                            {
+                                <span class="notif-badge">@unreadCount</span>
+                            }
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end action-menu notif-menu">
+                            @if (!latestNotifs.Any())
+                            {
+                                <p class="text-secondary small text-center my-3">@L["Notif.Empty"]</p>
+                            }
+                            else
+                            {
+                                @foreach (var notif in latestNotifs)
+                                {
+                                    var link = notif.MessageKey == "Notif.AttendanceOpen"
+                                        ? Url.Action("Today", "Attendance")
+                                        : notif.TaskId.HasValue
+                                        ? Url.Action("Details", "Tasks", new { id = notif.TaskId.Value })
+                                        : currentUrl;
+                                    <form asp-controller="Notifications" asp-action="MarkRead" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@notif.Id" />
+                                        <input type="hidden" name="returnUrl" value="@link" />
+                                        <button type="submit" class="notif-item @(notif.IsRead ? "" : "notif-unread")">
+                                            <span class="notif-text">@L[notif.MessageKey, notif.TaskTitle ?? ""]</span>
+                                            <small class="notif-time">@notif.CreatedAt.ToString("dd MMM hh:mm tt")</small>
+                                        </button>
+                                    </form>
+                                }
+                                @if (unreadCount > 0)
+                                {
+                                    <form asp-controller="Notifications" asp-action="MarkAllRead" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                        <button type="submit" class="menu-button w-100 text-center">
+                                            <i class="bi bi-check2-all"></i> @L["Notif.MarkAllRead"]
+                                        </button>
+                                    </form>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Account -->
+                    <div class="dropdown action-dropdown">
+                        <button class="profile-avatar"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                aria-label="@L["Common.AccountInformation"]">
+                            <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = avatarPath, FullName = userName, CssClass = "" })" />
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end action-menu profile-menu">
+
+                            <div class="profile-info">
+                                <strong id="navbarUserName">@userName</strong>
+                                <div class="text-secondary small">@userEmail</div>
+                            </div>
+
+                            <button type="button" class="menu-button" id="viewAccount">
+                                <i class="bi bi-person me-2"></i>
+                                @L["Common.AccountInformation"]
+                            </button>
+
+                            <button type="button" class="menu-button" id="accountSettings">
+                                <i class="bi bi-gear me-2"></i>
+                                @L["Common.Settings"]
+                            </button>
+
+                            <div class="dropdown-divider"></div>
+
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="menu-button">
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+                                    @L["Common.SignOut"]
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="page-content">
+                @RenderBody()
+            </section>
+
+            <footer class="app-footer">
+                <span>@L["Footer.Copyright", AppClock.Now.Year]</span>
+                <span>
+                    <a asp-controller="Home" asp-action="Index">@L["Nav.Dashboard"]</a> &middot;
+                    <a asp-controller="Projects" asp-action="Index">@L["Nav.Projects"]</a> &middot;
+                    <a asp-controller="Tasks" asp-action="Index">@L["Nav.Tasks"]</a>
+                </span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Toast notifications (server messages and client actions) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="appToasts">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="toast app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <strong class="me-auto">@L["Common.Success"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="@L["Common.Close"]"></button>
+                </div>
+                <div class="toast-body">@successMessage</div>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="toast app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <i class="bi bi-exclamation-circle-fill text-danger me-2"></i>
+                    <strong class="me-auto">@L["Common.Error"]</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="@L["Common.Close"]"></button>
+                </div>
+                <div class="toast-body">@errorMessage</div>
+            </div>
+        }
+    </div>
+
+    <!-- Settings modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content settings-modal">
+
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-gear me-2"></i>@L["Common.Settings"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common.Close"]"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold" for="themeSelect">@L["Common.Appearance"]</label>
+                        <select class="form-select" id="themeSelect">
+                            <option value="dark">@L["Common.ThemeDark"]</option>
+                            <option value="light">@L["Common.ThemeLight"]</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="compactToggle">
+                        <label class="form-check-label" for="compactToggle">@L["Common.CompactLayout"]</label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@L["Common.Close"]</button>
+                    <button type="button" class="btn btn-primary" id="saveSettings">@L["Common.SaveChanges"]</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Account information modal -->
+    <div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content settings-modal">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">@L["Common.AccountInformation"]</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common.Close"]"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = avatarPath, FullName = userName, CssClass = "profile-avatar mx-auto mb-2" })" />
+                        <div class="text-secondary small">@userEmail</div>
+                    </div>
+
+                    <form asp-controller="Account" asp-action="UpdateAvatar" method="post" enctype="multipart/form-data" class="mb-3">
+                        <input type="hidden" name="returnUrl" value="@currentUrl" />
+                        <label class="form-label" for="avatarFile">@L["Account.ProfilePhoto"]</label>
+                        <input class="form-control form-control-sm mb-2" id="avatarFile" name="avatar"
+                               type="file" accept=".png,.jpg,.jpeg,.webp" required />
+                        <button type="submit" class="btn btn-outline-primary btn-sm w-100">@L["Account.UploadPhoto"]</button>
+                    </form>
+
+                    @if (!string.IsNullOrEmpty(avatarPath))
+                    {
+                        <form asp-controller="Account" asp-action="RemoveAvatar" method="post" class="mb-3">
+                            <input type="hidden" name="returnUrl" value="@currentUrl" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm w-100">@L["Account.RemovePhoto"]</button>
+                        </form>
+                    }
+
+                    <form asp-controller="Account" asp-action="UpdateProfile" method="post">
+                        <input type="hidden" name="returnUrl" value="@currentUrl" />
+                        <label class="form-label" for="profileFullName">@L["Auth.FullName"]</label>
+                        <input class="form-control mb-2" id="profileFullName" name="FullName"
+                               value="@userName" required minlength="2" maxlength="100" autocomplete="name" />
+                        <button type="submit" class="btn btn-primary w-100 mb-3">@L["Common.SaveChanges"]</button>
+                    </form>
+
+                    <hr class="settings-divider" />
+
+                    <form asp-controller="Account" asp-action="ChangePassword" method="post">
+                        <input type="hidden" name="returnUrl" value="@currentUrl" />
+                        <div class="mb-2">
+                            <label class="form-label" for="currentPassword">@L["Account.CurrentPassword"]</label>
+                            <input class="form-control" id="currentPassword" name="CurrentPassword"
+                                   type="password" required autocomplete="current-password" />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label" for="newPassword">@L["Password.NewPassword"]</label>
+                            <input class="form-control" id="newPassword" name="NewPassword"
+                                   type="password" required minlength="6" autocomplete="new-password" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="confirmPassword">@L["Auth.ConfirmPassword"]</label>
+                            <input class="form-control" id="confirmPassword" name="ConfirmPassword"
+                                   type="password" required autocomplete="new-password" />
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary w-100">@L["Password.ChangePassword"]</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/password-toggle.js" asp-append-version="true"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

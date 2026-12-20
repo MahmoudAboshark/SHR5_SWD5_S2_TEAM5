@@ -1,0 +1,54 @@
+@model AttendanceCreateViewModel
+@{
+    ViewData["Title"] = L["Attendance.CreateTitle"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Attendance.CreateHeading"]</h2>
+        <p class="text-secondary">@L["Attendance.CreateSubtitle"]</p>
+    </div>
+    <a asp-controller="Teamwork" asp-action="Details" asp-route-id="@Model.TeamworkId" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-left"></i> @L["Common.Back"]
+    </a>
+</div>
+
+<div class="content-card">
+    <form asp-controller="Attendance" asp-action="Create" method="post" novalidate style="max-width:560px">
+        <input type="hidden" asp-for="TeamworkId" />
+        <p class="text-secondary mb-3">@Model.TeamworkName</p>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">@L["Form.Title"]</label>
+            <input asp-for="Title" class="form-control" placeholder="@L["Attendance.CreateHeading"]" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StartsAt" class="form-label">@L["Attendance.StartsAt"]</label>
+            <input asp-for="StartsAt" class="form-control" type="datetime-local" />
+            <span asp-validation-for="StartsAt" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DurationMinutes" class="form-label">@L["Attendance.Duration"]</label>
+            <input asp-for="DurationMinutes" class="form-control" type="number" min="1" max="480" />
+            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Days" class="form-label">@L["Attendance.Days"]</label>
+            <input asp-for="Days" class="form-control" type="number" min="1" max="60" />
+            <small class="text-secondary">@L["Attendance.DaysHint"]</small>
+            <span asp-validation-for="Days" class="text-danger d-block"></span>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-controller="Teamwork" asp-action="Details" asp-route-id="@Model.TeamworkId" class="btn btn-outline-primary">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-qr-code"></i> @L["Attendance.Create"]
+            </button>
+        </div>
+    </form>
+</div>

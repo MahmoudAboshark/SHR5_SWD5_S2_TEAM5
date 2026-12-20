@@ -1,0 +1,10 @@
+@model AvatarViewModel
+
+@if (!string.IsNullOrEmpty(Model.AvatarPath))
+{
+    <img class="@Model.CssClass avatar-img" src="@Model.AvatarPath" alt="@Model.FullName" />
+}
+else
+{
+    <span class="@Model.CssClass">@UiHelpers.Initials(Model.FullName)</span>
+}

@@ -1,0 +1,47 @@
+@model TaskFormViewModel
+
+<div class="row g-3">
+    <div class="col-12">
+        <label asp-for="Title" class="form-label">@L["Form.Title"]</label>
+        <input asp-for="Title" class="form-control" placeholder="@L["Form.TaskTitlePlaceholder"]" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label">@L["Form.Description"]</label>
+        <textarea asp-for="Description" class="form-control" rows="3" placeholder="@L["Form.TaskDescriptionPlaceholder"]"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ProjectId" class="form-label">@L["Form.Project"]</label>
+        <select asp-for="ProjectId" class="form-select" asp-items="Model.Projects">
+            <option value="">@L["Form.SelectProject"]</option>
+        </select>
+        <span asp-validation-for="ProjectId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="AssignedToUserId" class="form-label">@L["Form.AssignedTo"]</label>
+        <select asp-for="AssignedToUserId" class="form-select" asp-items="Model.Users">
+            <option value="">@L["Form.Unassigned"]</option>
+        </select>
+        <span asp-validation-for="AssignedToUserId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Priority" class="form-label">@L["Form.Priority"]</label>
+        <select asp-for="Priority" class="form-select" asp-items="Html.GetEnumSelectList<TaskPriority>()"></select>
+        <span asp-validation-for="Priority" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DueDate" class="form-label">@L["Form.DueDate"]</label>
+        <input asp-for="DueDate" class="form-control" type="date" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+</div>
+
+<p class="text-secondary small mt-3 mb-0">
+    @L["Tasks.FormNoteStart"] <strong>@L["Status.ToDo"]</strong>@L["Tasks.FormNoteEnd"]
+</p>

@@ -1,0 +1,30 @@
+@model ProjectFormViewModel
+@{
+    ViewData["Title"] = L["Projects.EditTitle"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Projects.EditHeading"]</h2>
+        <p class="text-secondary">@L["Projects.EditSubtitle"]</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-left"></i> @L["Common.Back"]
+    </a>
+</div>
+
+<div class="content-card">
+    <form asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <partial name="_ProjectForm" model="Model" />
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-outline-primary">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg"></i> @L["Common.SaveChanges"]
+            </button>
+        </div>
+    </form>
+</div>

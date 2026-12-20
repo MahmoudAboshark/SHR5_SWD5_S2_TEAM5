@@ -1,0 +1,160 @@
+@model TaskFilterViewModel
+@{
+    ViewData["Title"] = L["Tasks.Title"];
+
+    // Edit and Delete are shown per task: only for tasks of a project I created
+    var me = User.GetUserId();
+
+    var deleteModal = new DeleteModalViewModel
+    {
+        ModalId = "deleteTaskModal",
+        Controller = "Tasks",
+        Question = L["Tasks.DeleteQuestion"],
+        Warning = L["Tasks.DeleteWarning"],
+        ButtonText = L["Tasks.DeleteButton"]
+    };
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Tasks.Heading"]</h2>
+        <p class="text-secondary">@L["Tasks.Subtitle"]</p>
+    </div>
+    @if (me.HasValue)
+    {
+        <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> @L["Tasks.New"]
+        </a>
+    }
+</div>
+
+
+<div class="content-card">
+    <form method="get" asp-controller="Tasks" asp-action="Index" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <input type="text" name="Search" value="@Model.Search" class="form-control"
+                   placeholder="@L["Tasks.SearchPlaceholder"]" aria-label="@L["Tasks.SearchPlaceholder"]" />
+        </div>
+        <div class="col-md-2">
+            <select name="Status" class="form-select" aria-label="@L["Tasks.ColStatus"]">
+                <option value="">@L["Tasks.AllStatuses"]</option>
+                @foreach (var status in Enum.GetValues<TaskStatusEnum>())
+                {
+                    <option value="@status" selected="@(Model.Status == status)">@UiText.StatusLabel(L, status)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="Priority" class="form-select" aria-label="@L["Tasks.ColPriority"]">
+                <option value="">@L["Tasks.AllPriorities"]</option>
+                @foreach (var priority in Enum.GetValues<TaskPriority>())
+                {
+                    <option value="@priority" selected="@(Model.Priority == priority)">@UiText.PriorityLabel(L, priority)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="ProjectId" class="form-select" aria-label="@L["Form.Project"]">
+                <option value="">@L["Tasks.AllProjects"]</option>
+                @foreach (var project in Model.Projects)
+                {
+                    <option value="@project.Value" selected="@(project.Value == Model.ProjectId?.ToString())">@project.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="AssignedToUserId" class="form-select" aria-label="@L["Tasks.ColAssignee"]">
+                <option value="">@L["Tasks.AllAssignees"]</option>
+                @foreach (var user in Model.Users)
+                {
+                    <option value="@user.Value" selected="@(user.Value == Model.AssignedToUserId?.ToString())">@user.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-outline-primary" aria-label="@L["Tasks.ApplyFilters"]">
+                <i class="bi bi-funnel"></i>
+            </button>
+        </div>
+        <div class="col-12">
+            <a asp-controller="Tasks" asp-action="Index" class="text-secondary small">
+                <i class="bi bi-arrow-counterclockwise"></i> @L["Tasks.ClearFilters"]
+            </a>
+        </div>
+    </form>
+
+    @if (!Model.Tasks.Any())
+    {
+        <p class="text-secondary text-center mb-0">@L["Tasks.NoMatch"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table custom-table align-middle">
+                <thead>
+                    <tr>
+                        <th>@L["Tasks.ColTask"]</th>
+                        <th>@L["Form.Project"]</th>
+                        <th>@L["Tasks.ColAssignee"]</th>
+                        <th>@L["Tasks.ColStatus"]</th>
+                        <th>@L["Tasks.ColPriority"]</th>
+                        <th>@L["Tasks.ColDue"]</th>
+                        <th>@L["Tasks.ColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model.Tasks)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id"><strong>@task.Title</strong></a>
+                                @if (!string.IsNullOrWhiteSpace(task.Description))
+                                {
+                                    <div class="text-secondary small">@task.Description</div>
+                                }
+                            </td>
+                            <td>@task.Project.Title</td>
+                            <td>
+                                @if (task.AssignedToUser != null)
+                                {
+                                    <div class="d-flex align-items-center gap-2">
+                                        <partial name="_Avatar" model="@(new AvatarViewModel { AvatarPath = task.AssignedToUser.AvatarPath, FullName = task.AssignedToUser.FullName })" />
+                                        <span>@task.AssignedToUser.FullName</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">@L["Tasks.Unassigned"]</span>
+                                }
+                            </td>
+                            <td><span class="status-badge @UiHelpers.StatusBadge(task.Status)">@UiText.StatusLabel(L, task.Status)</span></td>
+                            <td><span class="priority-badge @UiHelpers.PriorityBadge(task.Priority)">@UiText.PriorityLabel(L, task.Priority)</span></td>
+                            <td class="@(UiHelpers.IsOverdue(task) ? "overdue-text" : "")">@task.DueDate.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id"
+                                       class="btn btn-sm btn-outline-primary">@L["Tasks.Details"]</a>
+                                    @if (task.Project.CreatedByUserId == me)
+                                    {
+                                        <a asp-controller="Tasks" asp-action="Edit" asp-route-id="@task.Id"
+                                           class="btn btn-sm btn-outline-secondary">@L["Common.Edit"]</a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                data-id="@task.Id" data-name="@task.Title"
+                                                data-bs-toggle="modal" data-bs-target="#deleteTaskModal">
+                                            @L["Common.Delete"]
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@if (me.HasValue)
+{
+    <partial name="_DeleteModal" model="deleteModal" />
+}

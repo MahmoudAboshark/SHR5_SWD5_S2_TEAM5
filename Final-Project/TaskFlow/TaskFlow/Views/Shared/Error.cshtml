@@ -1,0 +1,17 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = L["Common.Error"];
+    Layout = User.Identity?.IsAuthenticated == true ? "_Layout" : "_AuthLayout";
+}
+
+<div class="text-center">
+    <h2 class="text-danger" style="font-size: 28px;">@L["Error.Heading"]</h2>
+    <p class="text-secondary">@L["Error.Body"]</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-secondary small">@L["Error.RequestId"] <code>@Model.RequestId</code></p>
+    }
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-2">@L["Error.BackToDashboard"]</a>
+</div>

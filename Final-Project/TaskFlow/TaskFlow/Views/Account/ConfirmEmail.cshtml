@@ -1,0 +1,35 @@
+@model ConfirmEmailViewModel
+@{
+    ViewData["Title"] = L["Auth.ConfirmEmailTitle"];
+    Layout = "_AuthLayout";
+    ViewData["HideLanguageSwitch"] = true;
+}
+
+<p class="auth-subtitle">@L["Auth.CodeSentTo"] <strong>@Model.Email</strong>.</p>
+
+@if (TempData["Info"] is string info)
+{
+    <div class="alert alert-info">@info</div>
+}
+
+<form asp-controller="Account" asp-action="ConfirmEmail" method="post" novalidate>
+    <input type="hidden" asp-for="Email" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label">@L["Auth.Code"]</label>
+        <input asp-for="Code" class="form-control" placeholder="123456" inputmode="numeric" maxlength="6" autocomplete="one-time-code" autofocus />
+        <span asp-validation-for="Code" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">@L["Auth.Confirm"]</button>
+</form>
+
+<form asp-controller="Account" asp-action="ResendCode" method="post" class="mt-3">
+    <input type="hidden" name="email" value="@Model.Email" />
+    <button type="submit" class="btn btn-link p-0">@L["Auth.ResendCode"]</button>
+</form>
+
+<p class="auth-footer-link">
+    <a asp-controller="Account" asp-action="Login">@L["Auth.BackToSignIn"]</a>
+</p>

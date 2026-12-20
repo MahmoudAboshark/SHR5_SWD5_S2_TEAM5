@@ -1,0 +1,15 @@
+@model string
+@using System.Globalization
+@{
+    // AR / EN switch. The choice is posted to LanguageController, which stores it in a cookie.
+    var isEnglish = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+}
+<form asp-controller="Language" asp-action="Set" method="post" class="language-switch">
+    <input type="hidden" name="returnUrl" value="@Model" />
+    <button type="submit" name="culture" value="en"
+            class="lang-button @(isEnglish ? "active" : "")"
+            title="English" aria-label="English">EN</button>
+    <button type="submit" name="culture" value="ar"
+            class="lang-button @(isEnglish ? "" : "active")"
+            title="العربية" aria-label="العربية">ع</button>
+</form>

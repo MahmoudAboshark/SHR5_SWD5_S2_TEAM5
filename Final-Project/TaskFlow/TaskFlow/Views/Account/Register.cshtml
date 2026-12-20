@@ -1,0 +1,45 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = L["Auth.CreateAccountTitle"];
+    Layout = "_AuthLayout";
+    ViewData["HideLanguageSwitch"] = true;
+}
+
+<p class="auth-subtitle">@L["Auth.CreateAccountSubtitle"]</p>
+
+<form asp-controller="Account" asp-action="Register" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label">@L["Auth.FullName"]</label>
+        <input asp-for="FullName" class="form-control" placeholder="@L["Auth.YourFullName"]" autocomplete="name" autofocus />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">@L["Common.Email"]</label>
+        <input asp-for="Email" class="form-control" placeholder="you@example.com" autocomplete="username" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">@L["Auth.PasswordLabel"]</label>
+        <input asp-for="Password" class="form-control" placeholder="@L["Auth.AtLeast6"]" autocomplete="new-password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-4">
+        <label asp-for="ConfirmPassword" class="form-label">@L["Auth.ConfirmPassword"]</label>
+        <input asp-for="ConfirmPassword" class="form-control" placeholder="@L["Auth.RepeatPassword"]" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+        <i class="bi bi-person-plus"></i> @L["Auth.CreateAccount"]
+    </button>
+</form>
+
+<p class="auth-footer-link">
+    @L["Auth.HaveAccount"] <a asp-controller="Account" asp-action="Login">@L["Auth.SignIn"]</a><br />
+    <a asp-controller="Password" asp-action="Forgot">@L["Auth.ForgotLink"]</a>
+</p>

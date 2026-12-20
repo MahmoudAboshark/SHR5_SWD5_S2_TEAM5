@@ -1,0 +1,1493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav.Workspace" xml:space="preserve">
+    <value>WORKSPACE</value>
+  </data>
+  <data name="Nav.Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav.Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Nav.Tasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="Nav.Board" xml:space="preserve">
+    <value>Kanban Board</value>
+  </data>
+  <data name="Nav.TeamMembers" xml:space="preserve">
+    <value>Team Members</value>
+  </data>
+  <data name="Nav.InviteMember" xml:space="preserve">
+    <value>Invite Member</value>
+  </data>
+  <data name="Nav.Attendance" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="Nav.MyAttendance" xml:space="preserve">
+    <value>My Attendance</value>
+  </data>
+  <data name="App.Tagline" xml:space="preserve">
+    <value>Project &amp; Task Management</value>
+  </data>
+  <data name="Common.Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Common.Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.SaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Common.View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Common.SignOut" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="Common.AccountInformation" xml:space="preserve">
+    <value>Account Information</value>
+  </data>
+  <data name="Common.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Common.Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Common.ThemeDark" xml:space="preserve">
+    <value>Dark — Midnight</value>
+  </data>
+  <data name="Common.ThemeLight" xml:space="preserve">
+    <value>Light — Cloud</value>
+  </data>
+  <data name="Common.CompactLayout" xml:space="preserve">
+    <value>Compact Layout</value>
+  </data>
+  <data name="Common.ToggleTheme" xml:space="preserve">
+    <value>Toggle light or dark theme</value>
+  </data>
+  <data name="Common.ToggleSidebar" xml:space="preserve">
+    <value>Toggle sidebar</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Common.Platform" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="Common.Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Common.ConfirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="Error.Heading" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Error.Body" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Error.RequestId" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Error.BackToDashboard" xml:space="preserve">
+    <value>Back to the dashboard</value>
+  </data>
+  <data name="Footer.Copyright" xml:space="preserve">
+    <value>© {0} TaskFlow — Project &amp; Task Management</value>
+  </data>
+  <data name="Auth.SignInTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Auth.SignInSubtitle" xml:space="preserve">
+    <value>Sign in to manage your projects and tasks.</value>
+  </data>
+  <data name="Auth.SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Auth.PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Auth.RememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Auth.NoAccount" xml:space="preserve">
+    <value>New to TaskFlow?</value>
+  </data>
+  <data name="Auth.CreateAccountLink" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Auth.ForgotLink" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Auth.CreateAccountTitle" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Auth.CreateAccountSubtitle" xml:space="preserve">
+    <value>Create your account to start organising your team's work.</value>
+  </data>
+  <data name="Auth.FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Auth.YourFullName" xml:space="preserve">
+    <value>Your full name</value>
+  </data>
+  <data name="Auth.YourPassword" xml:space="preserve">
+    <value>Your password</value>
+  </data>
+  <data name="Auth.AtLeast6" xml:space="preserve">
+    <value>At least 6 characters</value>
+  </data>
+  <data name="Auth.RepeatPassword" xml:space="preserve">
+    <value>Repeat the password</value>
+  </data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
+  </data>
+  <data name="Auth.AcceptedDomains" xml:space="preserve">
+    <value>Accepted: gmail.com, yahoo.com, outlook.com or icloud.com</value>
+  </data>
+  <data name="Auth.CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Auth.HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Auth.ConfirmEmailTitle" xml:space="preserve">
+    <value>Confirm email</value>
+  </data>
+  <data name="Auth.CodeSentTo" xml:space="preserve">
+    <value>Enter the 6-digit code sent to</value>
+  </data>
+  <data name="Auth.Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Auth.Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Auth.ResendCode" xml:space="preserve">
+    <value>Resend code</value>
+  </data>
+  <data name="Auth.BackToSignIn" xml:space="preserve">
+    <value>Back to sign in</value>
+  </data>
+  <data name="Password.ForgotTitle" xml:space="preserve">
+    <value>Forgot password</value>
+  </data>
+  <data name="Password.ForgotSubtitle" xml:space="preserve">
+    <value>Enter your email and we will send you a 6-digit code.</value>
+  </data>
+  <data name="Password.SendCode" xml:space="preserve">
+    <value>Send code</value>
+  </data>
+  <data name="Password.ResetTitle" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Password.CodeSentTo" xml:space="preserve">
+    <value>Enter the code sent to</value>
+  </data>
+  <data name="Password.ChooseNewPassword" xml:space="preserve">
+    <value>and choose a new password.</value>
+  </data>
+  <data name="Password.NewPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="Password.ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Password.SendNewCode" xml:space="preserve">
+    <value>Send a new code</value>
+  </data>
+  <data name="Invite.Title" xml:space="preserve">
+    <value>Invite member</value>
+  </data>
+  <data name="Invite.Heading" xml:space="preserve">
+    <value>Invite a member</value>
+  </data>
+  <data name="Invite.MemberEmail" xml:space="preserve">
+    <value>Member email</value>
+  </data>
+  <data name="Invite.Send" xml:space="preserve">
+    <value>Send invite</value>
+  </data>
+  <data name="Invite.Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Invite.RoleMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Invite.RoleLeader" xml:space="preserve">
+    <value>Leader</value>
+  </data>
+  <data name="Invite.RoleHelp" xml:space="preserve">
+    <value>Leaders can create attendance sessions and send invites.</value>
+  </data>
+  <data name="Members.ColRole" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Members.RoleLeader" xml:space="preserve">
+    <value>Leader</value>
+  </data>
+  <data name="Members.RoleMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Members.MakeLeader" xml:space="preserve">
+    <value>Make leader</value>
+  </data>
+  <data name="Members.MakeMember" xml:space="preserve">
+    <value>Make member</value>
+  </data>
+  <data name="Flash.RoleUpdated" xml:space="preserve">
+    <value>Role updated to {0}.</value>
+  </data>
+  <data name="Errors.InvalidRole" xml:space="preserve">
+    <value>Unknown role.</value>
+  </data>
+  <data name="Errors.CannotDemoteSelf" xml:space="preserve">
+    <value>You cannot demote yourself.</value>
+  </data>
+  <data name="Nav.Teamwork" xml:space="preserve">
+    <value>Teamwork</value>
+  </data>
+  <data name="Teamwork.Title" xml:space="preserve">
+    <value>Teamwork</value>
+  </data>
+  <data name="Teamwork.Heading" xml:space="preserve">
+    <value>Teamwork</value>
+  </data>
+  <data name="Teamwork.Subtitle" xml:space="preserve">
+    <value>Your team workspaces: whoever creates one leads it.</value>
+  </data>
+  <data name="Teamwork.New" xml:space="preserve">
+    <value>New teamwork</value>
+  </data>
+  <data name="Teamwork.CreateTitle" xml:space="preserve">
+    <value>New teamwork</value>
+  </data>
+  <data name="Teamwork.CreateHeading" xml:space="preserve">
+    <value>Create a teamwork</value>
+  </data>
+  <data name="Teamwork.CreateSubtitle" xml:space="preserve">
+    <value>You will lead this teamwork and can invite members by email.</value>
+  </data>
+  <data name="Teamwork.Create" xml:space="preserve">
+    <value>Create teamwork</value>
+  </data>
+  <data name="Teamwork.Empty" xml:space="preserve">
+    <value>You are not in any teamwork yet. Create one, or wait for an invite.</value>
+  </data>
+  <data name="Teamwork.ColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Teamwork.ColRole" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Teamwork.RoleLeader" xml:space="preserve">
+    <value>Leader</value>
+  </data>
+  <data name="Teamwork.RoleMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Teamwork.Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Teamwork.InviteHeading" xml:space="preserve">
+    <value>Invite a member</value>
+  </data>
+  <data name="Teamwork.InviteEmail" xml:space="preserve">
+    <value>Member email</value>
+  </data>
+  <data name="Teamwork.InviteSend" xml:space="preserve">
+    <value>Send invite</value>
+  </data>
+  <data name="Teamwork.NewSession" xml:space="preserve">
+    <value>New attendance session</value>
+  </data>
+  <data name="Teamwork.Sessions" xml:space="preserve">
+    <value>Attendance sessions</value>
+  </data>
+  <data name="Teamwork.NoSessions" xml:space="preserve">
+    <value>No attendance sessions yet.</value>
+  </data>
+  <data name="Teamwork.ColTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Teamwork.ColStarts" xml:space="preserve">
+    <value>Starts</value>
+  </data>
+  <data name="Teamwork.ColAttendance" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="Flash.TeamworkCreated" xml:space="preserve">
+    <value>Teamwork "{0}" created. You are its Leader.</value>
+  </data>
+  <data name="Flash.AvatarUpdated" xml:space="preserve">
+    <value>Profile photo updated.</value>
+  </data>
+  <data name="Errors.TeamworkNameRequired" xml:space="preserve">
+    <value>Please enter a teamwork name (at least 2 characters).</value>
+  </data>
+  <data name="Errors.NotTeamworkLeader" xml:space="preserve">
+    <value>Only the Teamwork leader can do that.</value>
+  </data>
+  <data name="Errors.AvatarRequired" xml:space="preserve">
+    <value>Please choose a photo first.</value>
+  </data>
+  <data name="Errors.AvatarType" xml:space="preserve">
+    <value>The photo must be a PNG, JPG or WebP image.</value>
+  </data>
+  <data name="Errors.AvatarSize" xml:space="preserve">
+    <value>The photo must be 2 MB or smaller.</value>
+  </data>
+  <data name="Account.ProfilePhoto" xml:space="preserve">
+    <value>Profile photo</value>
+  </data>
+  <data name="Account.UploadPhoto" xml:space="preserve">
+    <value>Upload photo</value>
+  </data>
+  <data name="Notif.Bell" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Notif.Empty" xml:space="preserve">
+    <value>No notifications yet.</value>
+  </data>
+  <data name="Notif.MarkAllRead" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="Notif.TaskAssigned" xml:space="preserve">
+    <value>You were assigned the task "{0}"</value>
+  </data>
+  <data name="Invite.JoinTeamTitle" xml:space="preserve">
+    <value>Join team</value>
+  </data>
+  <data name="Invite.Invalid" xml:space="preserve">
+    <value>This invite is invalid, expired or already used.</value>
+  </data>
+  <data name="Invite.InvitedAs" xml:space="preserve">
+    <value>You were invited as</value>
+  </data>
+  <data name="Invite.ChooseNameAndPassword" xml:space="preserve">
+    <value>Choose your name and password.</value>
+  </data>
+  <data name="Invite.FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="Invite.Join" xml:space="preserve">
+    <value>Join team</value>
+  </data>
+  <data name="Tasks.Title" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="Tasks.Heading" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="Tasks.Subtitle" xml:space="preserve">
+    <value>Search, filter and manage all workspace tasks.</value>
+  </data>
+  <data name="Tasks.New" xml:space="preserve">
+    <value>New Task</value>
+  </data>
+  <data name="Tasks.SearchPlaceholder" xml:space="preserve">
+    <value>Search tasks...</value>
+  </data>
+  <data name="Tasks.AllStatuses" xml:space="preserve">
+    <value>All Statuses</value>
+  </data>
+  <data name="Tasks.AllPriorities" xml:space="preserve">
+    <value>All Priorities</value>
+  </data>
+  <data name="Tasks.AllProjects" xml:space="preserve">
+    <value>All Projects</value>
+  </data>
+  <data name="Tasks.AllAssignees" xml:space="preserve">
+    <value>All Assignees</value>
+  </data>
+  <data name="Tasks.ApplyFilters" xml:space="preserve">
+    <value>Apply filters</value>
+  </data>
+  <data name="Tasks.ClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Tasks.NoMatch" xml:space="preserve">
+    <value>No tasks match your filters.</value>
+  </data>
+  <data name="Tasks.ColTask" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="Tasks.ColAssignee" xml:space="preserve">
+    <value>Assignee</value>
+  </data>
+  <data name="Tasks.ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tasks.ColPriority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="Tasks.ColDue" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="Tasks.ColAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Tasks.Unassigned" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Tasks.Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Tasks.DeleteQuestion" xml:space="preserve">
+    <value>Are you sure you want to delete this task?</value>
+  </data>
+  <data name="Tasks.DeleteWarning" xml:space="preserve">
+    <value>This action cannot be undone.</value>
+  </data>
+  <data name="Tasks.DeleteButton" xml:space="preserve">
+    <value>Delete Task</value>
+  </data>
+  <data name="Tasks.CreateTitle" xml:space="preserve">
+    <value>Create Task</value>
+  </data>
+  <data name="Tasks.CreateHeading" xml:space="preserve">
+    <value>Create New Task</value>
+  </data>
+  <data name="Tasks.CreateSubtitle" xml:space="preserve">
+    <value>Assign work to a project and a team member.</value>
+  </data>
+  <data name="Tasks.CreateButton" xml:space="preserve">
+    <value>Create Task</value>
+  </data>
+  <data name="Tasks.EditTitle" xml:space="preserve">
+    <value>Edit Task</value>
+  </data>
+  <data name="Tasks.EditHeading" xml:space="preserve">
+    <value>Edit Task</value>
+  </data>
+  <data name="Tasks.EditSubtitle" xml:space="preserve">
+    <value>Update task details and assignment.</value>
+  </data>
+  <data name="Tasks.FormNoteStart" xml:space="preserve">
+    <value>New tasks start in</value>
+  </data>
+  <data name="Tasks.FormNoteEnd" xml:space="preserve">
+    <value>. Move them across the Kanban board to update their status.</value>
+  </data>
+  <data name="Status.ToDo" xml:space="preserve">
+    <value>To Do</value>
+  </data>
+  <data name="Status.Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Projects.Planned" xml:space="preserve">
+    <value>Planned</value>
+  </data>
+  <data name="Projects.Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Status.InProgress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Priority.Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Priority.Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Priority.High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Board.Title" xml:space="preserve">
+    <value>Kanban Board</value>
+  </data>
+  <data name="Board.Heading" xml:space="preserve">
+    <value>Kanban Board</value>
+  </data>
+  <data name="Board.Subtitle" xml:space="preserve">
+    <value>Drag a task to the next column to update its status (To Do → In Progress → Completed).</value>
+  </data>
+  <data name="Board.AddTask" xml:space="preserve">
+    <value>Add New Task</value>
+  </data>
+  <data name="Board.AllProjects" xml:space="preserve">
+    <value>All projects</value>
+  </data>
+  <data name="Board.Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Board.FilterAll" xml:space="preserve">
+    <value>All Tasks</value>
+  </data>
+  <data name="Board.FilterMine" xml:space="preserve">
+    <value>My Tasks</value>
+  </data>
+  <data name="Board.FilterHigh" xml:space="preserve">
+    <value>High Priority</value>
+  </data>
+  <data name="Board.EditTask" xml:space="preserve">
+    <value>Edit Task</value>
+  </data>
+  <data name="TaskDetails.Title" xml:space="preserve">
+    <value>Task details</value>
+  </data>
+  <data name="TaskDetails.Back" xml:space="preserve">
+    <value>Back to tasks</value>
+  </data>
+  <data name="TaskDetails.Info" xml:space="preserve">
+    <value>Task information</value>
+  </data>
+  <data name="TaskDetails.Attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="TaskDetails.NoAttachments" xml:space="preserve">
+    <value>No files attached yet.</value>
+  </data>
+  <data name="TaskDetails.Upload" xml:space="preserve">
+    <value>Upload file</value>
+  </data>
+  <data name="TaskDetails.UploadHint" xml:space="preserve">
+    <value>Images, PDF or Office documents, up to 10 MB.</value>
+  </data>
+  <data name="TaskDetails.Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="TaskDetails.UploadedBy" xml:space="preserve">
+    <value>Uploaded by</value>
+  </data>
+  <data name="TaskDetails.DeleteFile" xml:space="preserve">
+    <value>Delete file</value>
+  </data>
+  <data name="TaskDetails.DeleteFileQuestion" xml:space="preserve">
+    <value>Delete this file?</value>
+  </data>
+  <data name="TaskDetails.Progress" xml:space="preserve">
+    <value>Board status</value>
+  </data>
+  <data name="Form.Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Form.Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Form.Priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="Form.DueDate" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="Form.Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Form.AssignedTo" xml:space="preserve">
+    <value>Assigned To</value>
+  </data>
+  <data name="Form.SelectProject" xml:space="preserve">
+    <value>Select project</value>
+  </data>
+  <data name="Form.Unassigned" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Form.TaskTitlePlaceholder" xml:space="preserve">
+    <value>Enter task title</value>
+  </data>
+  <data name="Form.TaskDescriptionPlaceholder" xml:space="preserve">
+    <value>Describe the task</value>
+  </data>
+  <data name="Form.ProjectTitlePlaceholder" xml:space="preserve">
+    <value>Enter project title</value>
+  </data>
+  <data name="Form.ProjectDescriptionPlaceholder" xml:space="preserve">
+    <value>Describe your project</value>
+  </data>
+  <data name="Form.MemberIds" xml:space="preserve">
+    <value>Team Members</value>
+  </data>
+  <data name="Form.MemberIdsHint" xml:space="preserve">
+    <value>Hold Ctrl (Cmd on Mac) to select several members.</value>
+  </data>
+  <data name="Projects.Title" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Projects.Heading" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Projects.Subtitle" xml:space="preserve">
+    <value>Manage and track all your projects in one place.</value>
+  </data>
+  <data name="Projects.New" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="Projects.TotalProjects" xml:space="preserve">
+    <value>Total Projects</value>
+  </data>
+  <data name="Projects.Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Projects.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Projects.Empty" xml:space="preserve">
+    <value>No projects yet. Create your first project to get started.</value>
+  </data>
+  <data name="Projects.Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Projects.TasksWord" xml:space="preserve">
+    <value>tasks</value>
+  </data>
+  <data name="Projects.ViewDetails" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="Projects.DeleteQuestion" xml:space="preserve">
+    <value>Are you sure you want to delete this project?</value>
+  </data>
+  <data name="Projects.DeleteWarning" xml:space="preserve">
+    <value>Its tasks and memberships will also be removed. This action cannot be undone.</value>
+  </data>
+  <data name="Projects.DeleteButton" xml:space="preserve">
+    <value>Delete Project</value>
+  </data>
+  <data name="Projects.DeleteLabel" xml:space="preserve">
+    <value>Delete project</value>
+  </data>
+  <data name="Projects.CreateTitle" xml:space="preserve">
+    <value>Create Project</value>
+  </data>
+  <data name="Projects.CreateHeading" xml:space="preserve">
+    <value>Create New Project</value>
+  </data>
+  <data name="Projects.CreateSubtitle" xml:space="preserve">
+    <value>Add a new project to your workspace. You become its admin automatically.</value>
+  </data>
+  <data name="Projects.CreateButton" xml:space="preserve">
+    <value>Create Project</value>
+  </data>
+  <data name="Projects.EditTitle" xml:space="preserve">
+    <value>Edit Project</value>
+  </data>
+  <data name="Projects.EditHeading" xml:space="preserve">
+    <value>Edit Project</value>
+  </data>
+  <data name="Projects.EditSubtitle" xml:space="preserve">
+    <value>Update the project information and its team.</value>
+  </data>
+  <data name="Projects.DetailsTitle" xml:space="preserve">
+    <value>Project Details</value>
+  </data>
+  <data name="Projects.BackToProjects" xml:space="preserve">
+    <value>Back to Projects</value>
+  </data>
+  <data name="Projects.DetailsSubtitle" xml:space="preserve">
+    <value>Project overview and information.</value>
+  </data>
+  <data name="Projects.EditProject" xml:space="preserve">
+    <value>Edit Project</value>
+  </data>
+  <data name="Projects.Overview" xml:space="preserve">
+    <value>Project Overview</value>
+  </data>
+  <data name="Projects.NoDescription" xml:space="preserve">
+    <value>No description provided.</value>
+  </data>
+  <data name="Projects.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Projects.ProjectId" xml:space="preserve">
+    <value>Project ID</value>
+  </data>
+  <data name="Projects.StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="Projects.EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Projects.CreatedBy" xml:space="preserve">
+    <value>Created by</value>
+  </data>
+  <data name="Projects.CreatedOn" xml:space="preserve">
+    <value>Created on</value>
+  </data>
+  <data name="Projects.Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Projects.ProgressHeading" xml:space="preserve">
+    <value>Project Progress</value>
+  </data>
+  <data name="Projects.TasksCompleted" xml:space="preserve">
+    <value>{0} of {1} tasks completed</value>
+  </data>
+  <data name="Projects.AddTask" xml:space="preserve">
+    <value>Add Task</value>
+  </data>
+  <data name="Projects.NoTasks" xml:space="preserve">
+    <value>This project has no tasks yet.</value>
+  </data>
+  <data name="Projects.Team" xml:space="preserve">
+    <value>Project Team</value>
+  </data>
+  <data name="Projects.NoMembers" xml:space="preserve">
+    <value>No members yet.</value>
+  </data>
+  <data name="Projects.RemoveMember" xml:space="preserve">
+    <value>Remove from project</value>
+  </data>
+  <data name="Projects.AddMember" xml:space="preserve">
+    <value>Add a member</value>
+  </data>
+  <data name="Projects.AddToProject" xml:space="preserve">
+    <value>Add to project</value>
+  </data>
+  <data name="Projects.Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Projects.QuickActions" xml:space="preserve">
+    <value>Quick Actions</value>
+  </data>
+  <data name="Projects.OpenBoard" xml:space="preserve">
+    <value>Open Kanban Board</value>
+  </data>
+  <data name="Members.Title" xml:space="preserve">
+    <value>Team Members</value>
+  </data>
+  <data name="Members.Heading" xml:space="preserve">
+    <value>Team Members</value>
+  </data>
+  <data name="Members.Subtitle" xml:space="preserve">
+    <value>Manage your team and see who is working on what.</value>
+  </data>
+  <data name="Members.Add" xml:space="preserve">
+    <value>Add Member</value>
+  </data>
+  <data name="Members.Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Members.OpenTasksAssigned" xml:space="preserve">
+    <value>Open tasks assigned</value>
+  </data>
+  <data name="Members.OnProjects" xml:space="preserve">
+    <value>Members on projects</value>
+  </data>
+  <data name="Members.All" xml:space="preserve">
+    <value>All Members</value>
+  </data>
+  <data name="Members.SearchPlaceholder" xml:space="preserve">
+    <value>Search members...</value>
+  </data>
+  <data name="Members.None" xml:space="preserve">
+    <value>No members found.</value>
+  </data>
+  <data name="Members.ColMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Members.ColProjects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Members.ColOpen" xml:space="preserve">
+    <value>Open tasks</value>
+  </data>
+  <data name="Members.ColCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Members.DeleteQuestion" xml:space="preserve">
+    <value>Are you sure you want to delete this team member?</value>
+  </data>
+  <data name="Members.DeleteWarning" xml:space="preserve">
+    <value>Their tasks become unassigned. Members that still belong to projects cannot be deleted.</value>
+  </data>
+  <data name="Members.DeleteButton" xml:space="preserve">
+    <value>Delete Member</value>
+  </data>
+  <data name="Members.DeleteLabel" xml:space="preserve">
+    <value>Delete member</value>
+  </data>
+  <data name="Members.DetailsTitle" xml:space="preserve">
+    <value>Member Details</value>
+  </data>
+  <data name="Members.DetailsSubtitle" xml:space="preserve">
+    <value>Team member information and workload.</value>
+  </data>
+  <data name="Members.EditMember" xml:space="preserve">
+    <value>Edit Member</value>
+  </data>
+  <data name="Members.BackToMembers" xml:space="preserve">
+    <value>Back to Members</value>
+  </data>
+  <data name="Members.Joined" xml:space="preserve">
+    <value>Joined</value>
+  </data>
+  <data name="Members.ProjectsCount" xml:space="preserve">
+    <value>{0} project(s)</value>
+  </data>
+  <data name="Members.TasksCount" xml:space="preserve">
+    <value>{0} task(s) assigned</value>
+  </data>
+  <data name="Members.AssignedTasks" xml:space="preserve">
+    <value>Assigned Tasks</value>
+  </data>
+  <data name="Members.NoTasks" xml:space="preserve">
+    <value>No tasks assigned yet.</value>
+  </data>
+  <data name="Members.NoProjects" xml:space="preserve">
+    <value>Not a member of any project yet.</value>
+  </data>
+  <data name="Members.AddTitle" xml:space="preserve">
+    <value>Add Team Member</value>
+  </data>
+  <data name="Members.AddHeading" xml:space="preserve">
+    <value>Add New Member</value>
+  </data>
+  <data name="Members.AddSubtitle" xml:space="preserve">
+    <value>Add a new member to your team.</value>
+  </data>
+  <data name="Members.EditTitle" xml:space="preserve">
+    <value>Edit Team Member</value>
+  </data>
+  <data name="Members.EditHeading" xml:space="preserve">
+    <value>Edit Team Member</value>
+  </data>
+  <data name="Members.EditSubtitle" xml:space="preserve">
+    <value>Update member information.</value>
+  </data>
+  <data name="Members.PasswordHint" xml:space="preserve">
+    <value>The member can sign in with this email and password.</value>
+  </data>
+  <data name="Form.EnterFullName" xml:space="preserve">
+    <value>Enter full name</value>
+  </data>
+  <data name="Dashboard.Title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard.Welcome" xml:space="preserve">
+    <value>Welcome back, {0}</value>
+  </data>
+  <data name="Dashboard.Subtitle" xml:space="preserve">
+    <value>Here's what's happening in your workspace today.</value>
+  </data>
+  <data name="Dashboard.TotalProjects" xml:space="preserve">
+    <value>Total Projects</value>
+  </data>
+  <data name="Dashboard.ActiveProjects" xml:space="preserve">
+    <value>Active Projects</value>
+  </data>
+  <data name="Dashboard.CompletedProjects" xml:space="preserve">
+    <value>Completed Projects</value>
+  </data>
+  <data name="Dashboard.TeamMembers" xml:space="preserve">
+    <value>Team Members</value>
+  </data>
+  <data name="Dashboard.OpenTasks" xml:space="preserve">
+    <value>Open Tasks</value>
+  </data>
+  <data name="Dashboard.OpenTasksHint" xml:space="preserve">
+    <value>To Do and In Progress</value>
+  </data>
+  <data name="Dashboard.OverdueTasks" xml:space="preserve">
+    <value>Overdue Tasks</value>
+  </data>
+  <data name="Dashboard.OverdueHint" xml:space="preserve">
+    <value>Past their due date and not completed</value>
+  </data>
+  <data name="Dashboard.CompletedTasks" xml:space="preserve">
+    <value>Completed Tasks</value>
+  </data>
+  <data name="Dashboard.CompletedHint" xml:space="preserve">
+    <value>Out of {0} total tasks</value>
+  </data>
+  <data name="Dashboard.Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Dashboard.NothingOverdue" xml:space="preserve">
+    <value>Nothing is overdue. Nice work!</value>
+  </data>
+  <data name="Dashboard.DueSoon" xml:space="preserve">
+    <value>Due soon</value>
+  </data>
+  <data name="Dashboard.Next3Days" xml:space="preserve">
+    <value>(next 3 days)</value>
+  </data>
+  <data name="Dashboard.NothingDueSoon" xml:space="preserve">
+    <value>No tasks are due in the next few days.</value>
+  </data>
+  <data name="Dashboard.RecentProjects" xml:space="preserve">
+    <value>Recent Projects</value>
+  </data>
+  <data name="Dashboard.ViewAll" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="Dashboard.NoProjects" xml:space="preserve">
+    <value>No projects yet.</value>
+  </data>
+  <data name="Dashboard.CreateFirst" xml:space="preserve">
+    <value>Create the first one</value>
+  </data>
+  <data name="Dashboard.TasksByStatus" xml:space="preserve">
+    <value>Tasks by Status</value>
+  </data>
+  <data name="Dashboard.TasksByPriority" xml:space="preserve">
+    <value>Tasks by Priority</value>
+  </data>
+  <data name="Dashboard.PercentCompleted" xml:space="preserve">
+    <value>{0}% completed</value>
+  </data>
+  <data name="Attendance.Title" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="Attendance.Heading" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="Attendance.Subtitle" xml:space="preserve">
+    <value>Open a session and show its QR code; members check in from their phones.</value>
+  </data>
+  <data name="Attendance.NewSession" xml:space="preserve">
+    <value>New session</value>
+  </data>
+  <data name="Attendance.TeamSize" xml:space="preserve">
+    <value>Team size</value>
+  </data>
+  <data name="Attendance.Sessions" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="Attendance.NoSessions" xml:space="preserve">
+    <value>No attendance sessions yet.</value>
+  </data>
+  <data name="Attendance.ColTitle" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Attendance.ColStarts" xml:space="preserve">
+    <value>Starts</value>
+  </data>
+  <data name="Attendance.ColDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Attendance.ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Attendance.ColAttended" xml:space="preserve">
+    <value>Attended</value>
+  </data>
+  <data name="Attendance.ColAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Attendance.Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Attendance.StatusOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Attendance.StatusExpired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Attendance.StatusClosed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Attendance.Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Attendance.CreateTitle" xml:space="preserve">
+    <value>New attendance session</value>
+  </data>
+  <data name="Attendance.CreateHeading" xml:space="preserve">
+    <value>New attendance session</value>
+  </data>
+  <data name="Attendance.CreateSubtitle" xml:space="preserve">
+    <value>Choose a title and a time window. The QR code is valid until the session ends.</value>
+  </data>
+  <data name="Attendance.StartsAt" xml:space="preserve">
+    <value>Starts at</value>
+  </data>
+  <data name="Attendance.Duration" xml:space="preserve">
+    <value>Duration (minutes)</value>
+  </data>
+  <data name="Attendance.Create" xml:space="preserve">
+    <value>Open session</value>
+  </data>
+  <data name="Attendance.QrHeading" xml:space="preserve">
+    <value>Check-in QR code</value>
+  </data>
+  <data name="Attendance.QrHint" xml:space="preserve">
+    <value>Ask members to scan this with their phone camera.</value>
+  </data>
+  <data name="Attendance.CheckInLink" xml:space="preserve">
+    <value>Check-in link</value>
+  </data>
+  <data name="Attendance.Attended" xml:space="preserve">
+    <value>Attended</value>
+  </data>
+  <data name="Attendance.Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Attendance.NobodyYet" xml:space="preserve">
+    <value>Nobody has checked in yet.</value>
+  </data>
+  <data name="Attendance.AllPresent" xml:space="preserve">
+    <value>Everyone in the team has checked in.</value>
+  </data>
+  <data name="Attendance.ColMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Attendance.ColEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Attendance.ColTime" xml:space="preserve">
+    <value>Check-in time</value>
+  </data>
+  <data name="Attendance.Close" xml:space="preserve">
+    <value>Close session</value>
+  </data>
+  <data name="Attendance.Export" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Attendance.ExportHint" xml:space="preserve">
+    <value>The CSV lists who attended and who is missing.</value>
+  </data>
+  <data name="Attendance.HistoryHeading" xml:space="preserve">
+    <value>My attendance</value>
+  </data>
+  <data name="Attendance.HistorySubtitle" xml:space="preserve">
+    <value>Every session you checked in to.</value>
+  </data>
+  <data name="Attendance.NoHistory" xml:space="preserve">
+    <value>You have not checked in to any session yet.</value>
+  </data>
+  <data name="Attendance.ColRecordedAt" xml:space="preserve">
+    <value>Recorded at</value>
+  </data>
+  <data name="Attendance.CheckInTitle" xml:space="preserve">
+    <value>Check-in</value>
+  </data>
+  <data name="Attendance.Recorded" xml:space="preserve">
+    <value>Your attendance is recorded.</value>
+  </data>
+  <data name="Attendance.AlreadyRecorded" xml:space="preserve">
+    <value>You already checked in to this session.</value>
+  </data>
+  <data name="Attendance.UnknownToken" xml:space="preserve">
+    <value>This QR code is not valid.</value>
+  </data>
+  <data name="Attendance.SessionExpired" xml:space="preserve">
+    <value>This session has expired.</value>
+  </data>
+  <data name="Attendance.SessionClosed" xml:space="preserve">
+    <value>This session is closed.</value>
+  </data>
+  <data name="Attendance.NotInTeam" xml:space="preserve">
+    <value>You are not a member of this team.</value>
+  </data>
+  <data name="Attendance.RecordedAtLabel" xml:space="preserve">
+    <value>Recorded at</value>
+  </data>
+  <data name="Attendance.BackToHistory" xml:space="preserve">
+    <value>My attendance history</value>
+  </data>
+  <data name="Flash.ConfirmEmailFirst" xml:space="preserve">
+    <value>Please confirm your email first. Enter the 6-digit code we sent you.</value>
+  </data>
+  <data name="Flash.CodeSentTo" xml:space="preserve">
+    <value>We sent a 6-digit code to {0}. It is valid for 15 minutes.</value>
+  </data>
+  <data name="Flash.CodeEmailFailed" xml:space="preserve">
+    <value>We could not send the email. Press Resend code to try again.</value>
+  </data>
+  <data name="Flash.EmailConfirmed" xml:space="preserve">
+    <value>Email confirmed. You can sign in now.</value>
+  </data>
+  <data name="Flash.WaitBeforeNewCode" xml:space="preserve">
+    <value>Please wait {0} seconds before asking for a new code.</value>
+  </data>
+  <data name="Flash.CodeResent" xml:space="preserve">
+    <value>If this account is waiting for confirmation, a new code was sent.</value>
+  </data>
+  <data name="Flash.FileUploaded" xml:space="preserve">
+    <value>File uploaded.</value>
+  </data>
+  <data name="Flash.FileDeleted" xml:space="preserve">
+    <value>File deleted.</value>
+  </data>
+  <data name="Flash.AttendanceOpened" xml:space="preserve">
+    <value>Attendance session opened. Show the QR code to your team.</value>
+  </data>
+  <data name="Flash.SessionClosed" xml:space="preserve">
+    <value>Session closed. Nobody can check in any more.</value>
+  </data>
+  <data name="Flash.InviteSent" xml:space="preserve">
+    <value>Invite sent to {0}.</value>
+  </data>
+  <data name="Flash.AccountReady" xml:space="preserve">
+    <value>Your account is ready. You can sign in now.</value>
+  </data>
+  <data name="Flash.ResetCodeSent" xml:space="preserve">
+    <value>If this email belongs to an account, we sent a 6-digit code. It is valid for 15 minutes.</value>
+  </data>
+  <data name="Flash.PasswordChanged" xml:space="preserve">
+    <value>Password changed. You can sign in now.</value>
+  </data>
+  <data name="Flash.ProjectCreated" xml:space="preserve">
+    <value>Project created successfully.</value>
+  </data>
+  <data name="Flash.ProjectCreatedMembersFailed" xml:space="preserve">
+    <value>Project created, but some members could not be added: {0}</value>
+  </data>
+  <data name="Flash.ProjectUpdated" xml:space="preserve">
+    <value>Project updated successfully.</value>
+  </data>
+  <data name="Flash.ProjectDeleted" xml:space="preserve">
+    <value>Project deleted successfully.</value>
+  </data>
+  <data name="Flash.MemberAdded" xml:space="preserve">
+    <value>Member added to the project.</value>
+  </data>
+  <data name="Flash.MemberRemoved" xml:space="preserve">
+    <value>Member removed from the project.</value>
+  </data>
+  <data name="Flash.TaskCreated" xml:space="preserve">
+    <value>Task created successfully.</value>
+  </data>
+  <data name="Flash.TaskUpdated" xml:space="preserve">
+    <value>Task updated successfully.</value>
+  </data>
+  <data name="Flash.TaskDeleted" xml:space="preserve">
+    <value>Task deleted successfully.</value>
+  </data>
+  <data name="Flash.TeamMemberAdded" xml:space="preserve">
+    <value>Team member added successfully.</value>
+  </data>
+  <data name="Flash.TeamMemberUpdated" xml:space="preserve">
+    <value>Team member updated successfully.</value>
+  </data>
+  <data name="Flash.TeamMemberDeleted" xml:space="preserve">
+    <value>Team member deleted successfully.</value>
+  </data>
+  <data name="Errors.InvalidCredentials" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="Errors.WrongOrExpiredCode" xml:space="preserve">
+    <value>The code is wrong or expired.</value>
+  </data>
+  <data name="Errors.InviteEmailFailed" xml:space="preserve">
+    <value>The invite was saved but the email could not be sent.</value>
+  </data>
+  <data name="Errors.PasswordRequired" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="Errors.ChooseFile" xml:space="preserve">
+    <value>Please choose a file to upload.</value>
+  </data>
+  <data name="Errors.FileMissingOnServer" xml:space="preserve">
+    <value>The file is missing from the server.</value>
+  </data>
+  <data name="Errors.FileNotFound" xml:space="preserve">
+    <value>That file could not be found.</value>
+  </data>
+  <data name="Errors.SessionNotFound" xml:space="preserve">
+    <value>That session could not be found.</value>
+  </data>
+  <data name="Errors.ProjectNotFound" xml:space="preserve">
+    <value>Project could not be found.</value>
+  </data>
+  <data name="Errors.MembershipNotFound" xml:space="preserve">
+    <value>That membership could not be found.</value>
+  </data>
+  <data name="Errors.TaskNotFound" xml:space="preserve">
+    <value>Task could not be found.</value>
+  </data>
+  <data name="Errors.TeamMemberNotFound" xml:space="preserve">
+    <value>Team member could not be found.</value>
+  </data>
+  <data name="Errors.CannotDeleteSelf" xml:space="preserve">
+    <value>You cannot delete your own account while signed in.</value>
+  </data>
+  <data name="Errors.FileTooLarge" xml:space="preserve">
+    <value>The file is larger than 10 MB.</value>
+  </data>
+  <data name="Errors.FileNameMissing" xml:space="preserve">
+    <value>The file name is missing.</value>
+  </data>
+  <data name="Errors.FileTypeNotAllowed" xml:space="preserve">
+    <value>Only images (png, jpg, gif, webp), PDF and Office documents (doc, docx, xls, xlsx, ppt, pptx) are allowed.</value>
+  </data>
+  <data name="Errors.FileTypeMismatch" xml:space="preserve">
+    <value>The file type does not match its extension.</value>
+  </data>
+  <data name="Errors.SessionTitleRequired" xml:space="preserve">
+    <value>Please enter a title for the session.</value>
+  </data>
+  <data name="Errors.DurationRange" xml:space="preserve">
+    <value>The duration must be between 1 and 480 minutes.</value>
+  </data>
+  <data name="Errors.AttendanceSessionNotFound" xml:space="preserve">
+    <value>Attendance session not found.</value>
+  </data>
+  <data name="Errors.EmailInUse" xml:space="preserve">
+    <value>This email is already in use.</value>
+  </data>
+  <data name="Errors.EmailAlreadyRegistered" xml:space="preserve">
+    <value>This email is already registered.</value>
+  </data>
+  <data name="Errors.InviteInvalid" xml:space="preserve">
+    <value>This invite is invalid, expired or already used.</value>
+  </data>
+  <data name="Errors.EmailDomainRequired" xml:space="preserve">
+    <value>Email must be a gmail.com, yahoo.com, outlook.com or icloud.com address.</value>
+  </data>
+  <data name="Errors.EndDateAfterStart" xml:space="preserve">
+    <value>End date must be after the start date.</value>
+  </data>
+  <data name="Errors.DueDateInPast" xml:space="preserve">
+    <value>Due date cannot be in the past.</value>
+  </data>
+  <data name="Errors.InvalidStatusTransition" xml:space="preserve">
+    <value>Cannot move task from {0} to {1}. Allowed order: {2}, then {3}, then {4}.</value>
+  </data>
+  <data name="Errors.ProjectMissing" xml:space="preserve">
+    <value>Project not found.</value>
+  </data>
+  <data name="Errors.AssignedUserMissing" xml:space="preserve">
+    <value>Assigned user not found.</value>
+  </data>
+  <data name="Errors.UserMissing" xml:space="preserve">
+    <value>User not found.</value>
+  </data>
+  <data name="Errors.AlreadyProjectMember" xml:space="preserve">
+    <value>This user is already a member of the project.</value>
+  </data>
+  <data name="Errors.CannotDeleteLinkedUser" xml:space="preserve">
+    <value>Cannot delete this user because they are linked to projects. Remove them from projects first.</value>
+  </data>
+  <data name="Errors.UnknownTaskStatus" xml:space="preserve">
+    <value>Unknown task status.</value>
+  </data>
+  <data name="Errors.TaskNotAssignedToYou" xml:space="preserve">
+    <value>This task is not assigned to you.</value>
+  </data>
+  <data name="Errors.TaskMissing" xml:space="preserve">
+    <value>Task not found.</value>
+  </data>
+  <data name="Account.CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Flash.ProfileUpdated" xml:space="preserve">
+    <value>Profile updated.</value>
+  </data>
+  <data name="Errors.ProfileUpdateFailed" xml:space="preserve">
+    <value>Please check the name and try again.</value>
+  </data>
+  <data name="Errors.PasswordChangeFailed" xml:space="preserve">
+    <value>Please check the password fields and try again.</value>
+  </data>
+  <data name="Errors.WrongPassword" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="Form.StartDate" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="Form.EndDate" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Projects.NeedLeader" xml:space="preserve">
+    <value>Creating projects is limited to team leaders. Create a teamwork to lead one, or ask your leader.</value>
+  </data>
+  <data name="Tasks.NeedLeader" xml:space="preserve">
+    <value>Creating tasks is limited to team leaders. Create a teamwork to lead one, or ask your leader.</value>
+  </data>
+  <data name="Attendance.Days" xml:space="preserve">
+    <value>Number of days</value>
+  </data>
+  <data name="Attendance.DaysHint" xml:space="preserve">
+    <value>1 = a single session. More than 1 creates one session per day, each with its own QR code, and members are notified each day.</value>
+  </data>
+  <data name="Attendance.ExportAllDays" xml:space="preserve">
+    <value>Export all days (CSV)</value>
+  </data>
+  <data name="Attendance.TodayHeading" xml:space="preserve">
+    <value>Attendance today</value>
+  </data>
+  <data name="Attendance.TodaySubtitle" xml:space="preserve">
+    <value>Sessions open now in your teams, and your tasks for today.</value>
+  </data>
+  <data name="Attendance.NoOpenSessions" xml:space="preserve">
+    <value>No attendance session is open right now.</value>
+  </data>
+  <data name="Attendance.Until" xml:space="preserve">
+    <value>until</value>
+  </data>
+  <data name="Attendance.ScanToRegister" xml:space="preserve">
+    <value>Scan the QR code to register</value>
+  </data>
+  <data name="Attendance.TodayTasks" xml:space="preserve">
+    <value>Your tasks for today</value>
+  </data>
+  <data name="Attendance.NoTodayTasks" xml:space="preserve">
+    <value>You have no tasks for today.</value>
+  </data>
+  <data name="Notif.AttendanceOpen" xml:space="preserve">
+    <value>Attendance is open: {0}. Scan the QR code to register.</value>
+  </data>
+  <data name="Errors.DaysRange" xml:space="preserve">
+    <value>The number of days must be between 1 and 60.</value>
+  </data>
+  <data name="Errors.CannotAssignThere" xml:space="preserve">
+    <value>You can only assign a task to yourself or to members of a team you lead.</value>
+  </data>
+  <data name="Teamwork.Name" xml:space="preserve">
+    <value>Team name</value>
+  </data>
+  <data name="Teamwork.NamePlaceholder" xml:space="preserve">
+    <value>For example: Design team</value>
+  </data>
+  <data name="Attendance.SessionNotStarted" xml:space="preserve">
+    <value>This session has not started yet. Try again at its start time.</value>
+  </data>
+  <data name="Error.AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Error.AccessDeniedBody" xml:space="preserve">
+    <value>You do not have permission to open this page.</value>
+  </data>
+  <data name="Error.NotFoundTitle" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="Error.NotFoundBody" xml:space="preserve">
+    <value>The page or item you asked for does not exist, or it was removed.</value>
+  </data>
+  <data name="Errors.AlreadyTeamMember" xml:space="preserve">
+    <value>This person is already a member of this team.</value>
+  </data>
+  <data name="Errors.InviteWrongAccount" xml:space="preserve">
+    <value>This invite was sent to a different account. Sign in with the invited email.</value>
+  </data>
+  <data name="Invite.JoinExistingBody" xml:space="preserve">
+    <value>You were invited to join the team "{0}".</value>
+  </data>
+  <data name="Flash.TeamJoined" xml:space="preserve">
+    <value>You joined the team "{0}".</value>
+  </data>
+  <data name="Flash.AvatarRemoved" xml:space="preserve">
+    <value>Profile photo removed.</value>
+  </data>
+  <data name="Account.RemovePhoto" xml:space="preserve">
+    <value>Remove photo</value>
+  </data>
+  <data name="Notif.TaskDueSoon" xml:space="preserve">
+    <value>The task "{0}" is due today or tomorrow</value>
+  </data>
+  <data name="Notif.TaskCommented" xml:space="preserve">
+    <value>New comment on "{0}"</value>
+  </data>
+  <data name="Email.DueSoonSubject" xml:space="preserve">
+    <value>Reminder: "{0}" is due soon</value>
+  </data>
+  <data name="Email.DueSoonBody" xml:space="preserve">
+    <value>Hello {0},
+
+Your task "{1}" is due on {2}. Open TaskFlow to finish it or update its status.
+
+TaskFlow</value>
+  </data>
+  <data name="Errors.CommentEmpty" xml:space="preserve">
+    <value>Write a comment first.</value>
+  </data>
+  <data name="Errors.CommentTooLong" xml:space="preserve">
+    <value>The comment is too long (1000 characters at most).</value>
+  </data>
+  <data name="Errors.CommentNotAllowed" xml:space="preserve">
+    <value>You cannot comment on this task.</value>
+  </data>
+  <data name="Flash.CommentAdded" xml:space="preserve">
+    <value>Comment added.</value>
+  </data>
+  <data name="Flash.CommentDeleted" xml:space="preserve">
+    <value>Comment deleted.</value>
+  </data>
+  <data name="TaskDetails.Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="TaskDetails.NoComments" xml:space="preserve">
+    <value>No comments yet.</value>
+  </data>
+  <data name="TaskDetails.CommentPlaceholder" xml:space="preserve">
+    <value>Write a comment...</value>
+  </data>
+  <data name="TaskDetails.AddComment" xml:space="preserve">
+    <value>Add comment</value>
+  </data>
+  <data name="TaskDetails.DeleteComment" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="TaskDetails.DeleteCommentQuestion" xml:space="preserve">
+    <value>Delete this comment?</value>
+  </data>
+</root>

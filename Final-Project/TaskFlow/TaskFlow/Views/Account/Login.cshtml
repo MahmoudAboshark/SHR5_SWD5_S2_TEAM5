@@ -1,0 +1,46 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = L["Auth.SignInTitle"];
+    ViewData["HideLanguageSwitch"] = true;
+    Layout = "_AuthLayout";
+}
+
+<p class="auth-subtitle">@L["Auth.SignInSubtitle"]</p>
+
+@if (TempData["SuccessMessage"] is string okMessage)
+{
+    <div class="alert alert-success">@okMessage</div>
+}
+
+<form asp-controller="Account" asp-action="Login" method="post" novalidate>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">@L["Common.Email"]</label>
+        <input asp-for="Email" class="form-control" type="email" placeholder="you@example.com" autocomplete="username" autofocus />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label">@L["Auth.PasswordLabel"]</label>
+        <input asp-for="Password" class="form-control" placeholder="@L["Auth.YourPassword"]" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-4">
+        <input asp-for="RememberMe" class="form-check-input" />
+        <label asp-for="RememberMe" class="form-check-label">@L["Auth.RememberMe"]</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+        <i class="bi bi-box-arrow-in-right"></i> @L["Auth.SignIn"]
+    </button>
+</form>
+
+<p class="auth-footer-link">
+    @L["Auth.NoAccount"] <a asp-controller="Account" asp-action="Register">@L["Auth.CreateAccountLink"]</a><br />
+    <a asp-controller="Password" asp-action="Forgot">@L["Auth.ForgotLink"]</a>
+</p>
+
+<script src="~/js/password-toggle.js" asp-append-version="true"></script>

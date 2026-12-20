@@ -1,0 +1,42 @@
+@model AttendanceHistoryViewModel
+@{
+    ViewData["Title"] = L["Attendance.HistoryHeading"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Attendance.HistoryHeading"]</h2>
+        <p class="text-secondary">@L["Attendance.HistorySubtitle"]</p>
+    </div>
+</div>
+
+<div class="content-card">
+    @if (!Model.Records.Any())
+    {
+        <p class="text-secondary mb-0">@L["Attendance.NoHistory"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table custom-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>@L["Attendance.ColTitle"]</th>
+                        <th>@L["Attendance.ColStarts"]</th>
+                        <th>@L["Attendance.ColRecordedAt"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model.Records)
+                    {
+                        <tr>
+                            <td>@record.AttendanceSession.Title</td>
+                            <td>@record.AttendanceSession.StartsAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                            <td>@record.RecordedAt.ToString("dd MMM yyyy hh:mm tt")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

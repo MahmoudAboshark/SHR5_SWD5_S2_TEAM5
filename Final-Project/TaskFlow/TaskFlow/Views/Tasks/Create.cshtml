@@ -1,0 +1,29 @@
+@model TaskFormViewModel
+@{
+    ViewData["Title"] = L["Tasks.CreateTitle"];
+}
+
+<div class="page-heading">
+    <div>
+        <h2>@L["Tasks.CreateHeading"]</h2>
+        <p class="text-secondary">@L["Tasks.CreateSubtitle"]</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-left"></i> @L["Common.Back"]
+    </a>
+</div>
+
+<div class="content-card">
+    <form asp-controller="Tasks" asp-action="Create" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <partial name="_TaskForm" model="Model" />
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+            <a asp-action="Index" class="btn btn-outline-primary">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> @L["Tasks.CreateButton"]
+            </button>
+        </div>
+    </form>
+</div>

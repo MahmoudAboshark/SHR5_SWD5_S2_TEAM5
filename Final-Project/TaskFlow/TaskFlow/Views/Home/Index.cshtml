@@ -1,0 +1,184 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = L["Dashboard.Title"];
+
+    var dashboard = Model.Dashboard;
+    var statusValues = string.Join(",", dashboard.ToDoCount, dashboard.InProgressCount, dashboard.CompletedCount);
+    var priorityValues = string.Join(",", Model.PriorityCounts);
+    var firstName = (User.Identity?.Name ?? "there").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "there";
+}
+
+<div class="welcome-banner d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h3 class="fw-bold">@L["Dashboard.Welcome", firstName]</h3>
+        <p class="mb-0 text-secondary">@L["Dashboard.Subtitle"]</p>
+    </div>
+    <span class="welcome-badge">
+        <i class="bi bi-stars"></i> @L["Dashboard.Title"]
+    </span>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card accent-blue">
+        <div class="card-icon"><i class="bi bi-kanban"></i></div>
+        <h3>@Model.TotalProjects</h3>
+        <p>@L["Dashboard.TotalProjects"]</p>
+    </div>
+
+    <div class="stat-card accent-amber">
+        <div class="card-icon"><i class="bi bi-clock-history"></i></div>
+        <h3>@Model.ActiveProjects</h3>
+        <p>@L["Dashboard.ActiveProjects"]</p>
+    </div>
+
+    <div class="stat-card accent-green">
+        <div class="card-icon"><i class="bi bi-check-circle"></i></div>
+        <h3>@Model.CompletedProjects</h3>
+        <p>@L["Dashboard.CompletedProjects"]</p>
+    </div>
+
+    <div class="stat-card accent-purple">
+        <div class="card-icon"><i class="bi bi-people"></i></div>
+        <h3>@Model.TotalMembers</h3>
+        <p>@L["Dashboard.TeamMembers"]</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="content-card h-100">
+            <h5 class="mb-1">@L["Dashboard.OpenTasks"]</h5>
+            <h2 class="mb-0 text-primary">@Model.OpenTasks</h2>
+            <small class="text-secondary">@L["Dashboard.OpenTasksHint"]</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="content-card h-100">
+            <h5 class="mb-1">@L["Dashboard.OverdueTasks"]</h5>
+            <h2 class="mb-0 text-danger">@dashboard.OverdueTasks.Count</h2>
+            <small class="text-secondary">@L["Dashboard.OverdueHint"]</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="content-card h-100">
+            <h5 class="mb-1">@L["Dashboard.CompletedTasks"]</h5>
+            <h2 class="mb-0" style="color: var(--success);">@dashboard.CompletedCount</h2>
+            <small class="text-secondary">@L["Dashboard.CompletedHint", dashboard.TotalTasks]</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <h5 class="mb-3">@L["Dashboard.Overdue"]</h5>
+            @if (!dashboard.OverdueTasks.Any())
+            {
+                <p class="text-secondary mb-0">@L["Dashboard.NothingOverdue"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table custom-table align-middle mb-0">
+                        <tbody>
+                            @foreach (var task in dashboard.OverdueTasks.Take(5))
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id"><strong>@task.Title</strong></a>
+                                        <div class="text-secondary small">@task.Project.Title</div>
+                                    </td>
+                                    <td>@(task.AssignedToUser?.FullName ?? L["Tasks.Unassigned"].Value)</td>
+                                    <td class="overdue-text text-nowrap">@task.DueDate.ToString("dd MMM")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <h5 class="mb-3">@L["Dashboard.DueSoon"] <small class="text-secondary">@L["Dashboard.Next3Days"]</small></h5>
+            @if (!dashboard.UpcomingTasks.Any())
+            {
+                <p class="text-secondary mb-0">@L["Dashboard.NothingDueSoon"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table custom-table align-middle mb-0">
+                        <tbody>
+                            @foreach (var task in dashboard.UpcomingTasks.Take(5))
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Tasks" asp-action="Details" asp-route-id="@task.Id"><strong>@task.Title</strong></a>
+                                        <div class="text-secondary small">@task.Project.Title</div>
+                                    </td>
+                                    <td>@(task.AssignedToUser?.FullName ?? L["Tasks.Unassigned"].Value)</td>
+                                    <td class="text-nowrap">@task.DueDate.ToString("dd MMM")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">@L["Dashboard.RecentProjects"]</h4>
+    <a asp-controller="Projects" asp-action="Index" class="btn btn-primary">@L["Dashboard.ViewAll"]</a>
+</div>
+
+@if (!Model.RecentProjects.Any())
+{
+    <div class="content-card text-center text-secondary">
+        @L["Dashboard.NoProjects"]
+        <a asp-controller="Projects" asp-action="Create">@L["Dashboard.CreateFirst"]</a>.
+    </div>
+}
+else
+{
+    <div class="projects-grid">
+        @foreach (var project in Model.RecentProjects)
+        {
+            <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="project-card">
+                <div class="project-header">
+                    <span class="status-badge @UiHelpers.ProjectStatusBadge(project.Status)">@UiText.ProjectStatusLabel(L, project.Status)</span>
+                    <small class="text-secondary">@project.CompletedTasks / @project.TotalTasks tasks</small>
+                </div>
+                <h5>@project.Title</h5>
+                <p>@project.Description</p>
+                <div class="progress">
+                    <div class="progress-bar" style="width:@(project.Percent)%"></div>
+                </div>
+                <small style="color:var(--text-secondary)">@L["Dashboard.PercentCompleted", project.Percent]</small>
+            </a>
+        }
+    </div>
+}
+
+<div class="row g-3 mt-4">
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <h5 class="mb-3">@L["Dashboard.TasksByStatus"]</h5>
+            <canvas id="taskStatusChart" height="220" data-values="@statusValues"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="content-card h-100">
+            <h5 class="mb-3">@L["Dashboard.TasksByPriority"]</h5>
+            <canvas id="taskPriorityChart" height="220" data-values="@priorityValues"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chart.js/dist/chart.umd.min.js"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}
